@@ -22,9 +22,9 @@
 <script src="assets/site.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "XR Toolsmith", "url": "https://xrtoolsmith.pages.dev/", "logo": "https://xrtoolsmith.pages.dev/assets/apple-touch-icon.png", "founder": {"@type": "Person", "name": "Gowtham Baskaran"}, "email": "Gowthambaskaranxr@gmail.com"}</script>
 <style>html.intro body > :not(.ci) { visibility: hidden; }</style>
-<script>(function () { var d = document.documentElement, q = /[?&]intro=1/.test(location.search), s = null; try { s = sessionStorage.getItem("xrts-intro-seen"); } catch (e) {} var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; if (window.WebGL2RenderingContext && (q || (!s && !rm))) { d.classList.add("intro"); setTimeout(function () { if (!window.__introRunning) d.classList.remove("intro"); }, 4000); } })();</script>
-<script src="assets/intro.js?v=3" defer></script>
-<script src="assets/intro-entry.js?v=3" defer></script>
+<script>(function () { var d = document.documentElement, q = /[?&]intro=1/.test(location.search), s = null; try { s = sessionStorage.getItem("xrts-intro-seen"); } catch (e) {} if (window.WebGL2RenderingContext && (q || !s)) { d.classList.add("intro"); setTimeout(function () { if (!window.__introRunning) d.classList.remove("intro"); }, 4000); } })();</script>
+<script src="assets/intro.js?v=4" defer></script>
+<script src="assets/intro-entry.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

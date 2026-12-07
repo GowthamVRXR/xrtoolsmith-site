@@ -156,15 +156,14 @@ STUDIO_BAR = ('<div style="background:#080b1d;border-bottom:1px solid #232a52;fo
               '<a href="{root}#apps" style="color:#8fbcff;text-decoration:none;padding:10px 0">All apps &rarr;</a></div>')
 
 
-# The home page's cinematic intro (assets/intro.js): once per visit, never for reduced motion
-# unless ?intro=1. The page stays hidden only while the intro runs; a fail-safe shows it anyway.
-INTRO_V = "3"
+# The home page's cinematic intro (assets/intro.js): once per visit (?intro=1 replays it), also
+# when the system asks for reduced motion, by the owner's choice. The page stays hidden only while the intro runs; a fail-safe shows it anyway.
+INTRO_V = "4"
 INTRO_HEAD = (
     '<style>html.intro body > :not(.ci) { visibility: hidden; }</style>\n'
     '<script>(function () { var d = document.documentElement, q = /[?&]intro=1/.test(location.search), s = null;'
     ' try { s = sessionStorage.getItem("xrts-intro-seen"); } catch (e) {}'
-    ' var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;'
-    ' if (window.WebGL2RenderingContext && (q || (!s && !rm))) {'
+    ' if (window.WebGL2RenderingContext && (q || !s)) {'
     ' d.classList.add("intro");'
     ' setTimeout(function () { if (!window.__introRunning) d.classList.remove("intro"); }, 4000); } })();</script>\n'
     f'<script src="assets/intro.js?v={INTRO_V}" defer></script>\n'
