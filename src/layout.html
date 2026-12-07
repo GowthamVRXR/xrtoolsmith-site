@@ -13,11 +13,13 @@
 <meta property="og:url" content="{{page_url}}">
 <meta property="og:image" content="{{site_url}}/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0d1016">
+<meta name="theme-color" content="#080b1d">
 <link rel="icon" href="{{root}}assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="{{root}}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{{root}}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{{root}}assets/style.css">
+<script>document.documentElement.className += " js";</script>
+<script src="{{root}}assets/site.js" defer></script>
 {{head_extra}}
 </head>
 <body>
@@ -33,7 +35,7 @@
     </button>
     <nav id="nav">
       <a href="{{root}}#apps">Apps</a>
-      <a href="{{root}}#why">Why XR Toolsmith</a>
+      <a href="{{root}}#why">How I build them</a>
       <a href="{{root}}#about">About</a>
       <a class="btn small" href="{{root}}#contact">Contact</a>
     </nav>
@@ -58,8 +60,9 @@
       </div>
       <div>
         <h4>Studio</h4>
-        <a href="{{root}}#why">Why XR Toolsmith</a>
+        <a href="{{root}}#why">How I build them</a>
         <a href="{{root}}#about">About the maker</a>
+        <a href="{{root}}about/">Career and skills</a>
         <a href="{{root}}#contact">Contact</a>
       </div>
       <div>
@@ -73,18 +76,5 @@
     <span>App payments are processed by Dodo Payments, our merchant of record.</span>
   </div>
 </footer>
-<script>
-  (function () {
-    var b = document.querySelector('.menu'), n = document.getElementById('nav');
-    if (!b || !n) return;
-    b.addEventListener('click', function () {
-      var open = n.classList.toggle('open');
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    n.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
-    });
-  })();
-</script>
 </body>
 </html>

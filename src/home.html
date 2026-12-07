@@ -1,17 +1,19 @@
 <section class="hero">
+  <canvas class="terrain" data-horizon="0.08" data-amp="0.9" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">{{tagline}}</span>
-      <h1>Tools that do the <span class="grad">busywork</span> of 3D and XR.</h1>
-      <p class="lead">XR Toolsmith makes focused desktop apps for artists and developers: clean up AI-generated and scanned models, get them game-ready, and watch every VR headset in the room live on one screen. Every app runs on your own PC.</p>
+      <span class="meta-line">Independent software for 3D and XR &middot; {{maker_location}}</span>
+      <h1>I make the tools I wished I had in 3D and XR production.</h1>
+      <div class="hero-strip">{{hero_strip}}</div>
+      <p class="lead">XR Toolsmith is my one-person studio: focused desktop apps that take the slow, repetitive work out of 3D and XR production. Every app runs on your own machine and has a free way to try it.</p>
       <div class="btns">
-        <a class="btn" href="#apps">See the apps</a>
-        <a class="btn ghost" href="#about">About the maker</a>
+        <a class="btn" href="#apps">See the apps <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <button class="btn ghost" type="button" data-video="assets/media/quadsmith-3d-trailer.mp4" data-poster="assets/media/quadsmith-3d-trailer.jpg" data-title="Quadsmith 3D"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch Quadsmith 3D (43 s)</button>
       </div>
       <div class="stats">
-        <div><strong>{{app_count}}</strong>apps, more on the way</div>
-        <div><strong>{{maker_years}} years</strong>in 3D and XR</div>
-        <div><strong>100% local</strong>your files stay on your PC</div>
+        <div><strong>{{app_count}}</strong>apps on the Microsoft Store</div>
+        <div><strong>{{maker_years}} years</strong>in XR production</div>
+        <div><strong>0 uploads</strong>your files stay on your PC</div>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -22,108 +24,104 @@
 
 <section class="section alt" id="apps">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">The apps</span>
-      <h2>One studio, a growing set of tools</h2>
-      <p class="lead">Each app does one job well. Try them free, and pay only for what you use.</p>
+    <div class="section-head rise">
+      <h2>The apps</h2>
+      <p class="lead">Each one does a single job, and each has a free way in. Prices and trials are on every card.</p>
     </div>
-    <div class="apps">
+    <div class="apps rise">
 {{app_cards}}
-      <article class="app more">
-        <div class="app-body">
-          <div class="app-title"><span class="glyph" style="background:var(--panel-2);color:var(--accent)">+</span><div><h3>More tools on the way</h3><span class="cat">New apps for 3D and XR pipelines</span></div></div>
-          <p>Have a repetitive 3D or XR task that eats your day? Tell me about it: it might be the next tool.</p>
-          <div class="app-foot"><div class="btns"><a class="btn ghost" href="#contact">Suggest a tool</a></div></div>
-        </div>
-      </article>
+    </div>
+    <div class="idea rise">
+      <span class="plus" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" stroke-dasharray="2 2.4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>
+      <p><strong>What should I build next?</strong> If a 3D or XR chore eats hours of your week, tell me about it. That's how both of these apps started.</p>
+      <a class="btn ghost small" href="#contact">Suggest a tool</a>
     </div>
   </div>
 </section>
 
 <section class="section" id="why">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs></svg>
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Why XR Toolsmith</span>
-      <h2>Built the way working artists need</h2>
+    <div class="section-head rise">
+      <h2>How I build them</h2>
+      <p class="lead">Three rules every app follows, because they're the rules I wanted from the tools I used at work.</p>
     </div>
-    <div class="cols">
-      <div class="col">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-        <h3>Runs on your PC</h3>
-        <p>Your models and projects are processed locally and never uploaded. No queues, no cloud credits, works offline.</p>
+    <div class="ways rise">
+      <div class="way">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="ln" d="M6 46 L32 60 L58 46 L32 32 Z"/>
+          <g class="float"><path class="hi" d="M32 8 L46 16 L46 32 L32 40 L18 32 L18 16 Z M18 16 L32 24 L46 16 M32 24 L32 40"/><circle class="dot" cx="32" cy="8" r="2"/></g>
+        </svg>
+        <h3>Your files stay with you</h3>
+        <p>Models, scenes and headset streams are processed on your PC. Nothing you open is uploaded, there are no cloud credits to buy, and the apps work offline.</p>
       </div>
-      <div class="col">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
-        <h3>Fits your pipeline</h3>
-        <p>Plugins and exports for Blender, Unity, Unreal, Maya and more, plus command lines for batch work, so the tools slot into how you already work.</p>
+      <div class="way">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="ln" d="M14 18 L32 32 M50 18 L32 32 M32 32 L32 54"/>
+          <g class="float"><path class="hi" d="M32 24 L39 28 L39 36 L32 40 L25 36 L25 28 Z"/></g>
+          <rect class="ln" x="6" y="10" width="14" height="14" rx="2"/><rect class="ln" x="44" y="10" width="14" height="14" rx="2"/><rect class="ln" x="25" y="50" width="14" height="10" rx="2"/>
+          <circle class="dot" cx="32" cy="32" r="2"/>
+        </svg>
+        <h3>They plug into what you use</h3>
+        <p>Add-ons for Blender, Maya, Unity and Unreal, plus a command line for batch jobs. You keep your pipeline; the tool slots into it.</p>
       </div>
-      <div class="col">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></div>
-        <h3>Fair, simple pricing</h3>
-        <p>Free trials, plain monthly or longer plans, cancel any time. Payments run through Dodo Payments' secure checkout.</p>
+      <div class="way">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="ln" d="M8 52 H56"/>
+          <g class="float"><path class="hi" d="M14 20 L36 20 L52 36 L36 52 L14 52 Z"/><circle class="dot" cx="22" cy="28" r="2.4"/></g>
+          <path class="ln" d="M28 36 H42 M28 43 H38"/>
+        </svg>
+        <h3>Prices you can read in one go</h3>
+        <p>A free way to try every app, then monthly, yearly or, for some apps, lifetime plans. Checkout is handled by Dodo Payments, and you can cancel any time.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="about">
-  <div class="wrap about">
-    <div class="card-me">
+<section class="section alt" id="about" style="padding-top:0">
+{{about_banner}}  <div class="wrap about">
+    <div class="card-me frame">
       <div class="avatar" aria-hidden="true">{{maker_initials}}</div>
-      <h3>{{maker}}</h3>
-      <div class="muted">{{maker_role}}</div>
-      <div class="muted">3D Technical Artist &middot; AI-assisted tool builder</div>
-      <div class="muted">{{maker_location}}</div>
+      <div class="name">{{maker}}</div>
+      <div class="muted">{{maker_role}}<br>3D technical artist</div>
+      <div class="where">{{maker_location}}</div>
       <div class="btns">
 {{maker_links}}
       </div>
     </div>
     <div>
-      <span class="eyebrow">About the maker</span>
-      <h2>Hi, I'm {{maker_first}}.</h2>
-      <p class="lead">A 3D and XR technical artist with {{maker_years}} years at an enterprise XR company, growing from 3D designer to team lead to Senior XR R&amp;D Engineer.</p>
-      <p class="muted">I've led 10+ VR training and simulation projects end to end, from the first client call to user acceptance, across industries including defence. I build production tools as a non-coder AI developer: I design the solution, direct AI to write the code, then test and ship it. XR Toolsmith is where those tools become apps anyone can use.</p>
+      <h3 class="hello">Hi, I'm {{maker_first}}.</h3>
+      <p class="lead">I've spent {{maker_years}} years making 3D for VR at an enterprise XR company. I started as a 3D designer, ran the 3D team, and now work as a Senior XR R&amp;D Engineer.</p>
+      <p class="muted">Most of that time went into VR training and simulation: more than ten projects that I took from the first client call through to sign-off, including work for defence. I don't write code by hand. I design the tool, have AI write it, then test it until it holds up in production. XR Toolsmith is where those tools leave the office and become apps anyone can buy.</p>
       <ul class="highlights">
-        <li><strong>{{maker_years}} years</strong>in 3D and XR production</li>
+        <li><strong>{{maker_years}} yrs</strong>in 3D and XR production</li>
         <li><strong>10+</strong>VR training and simulation projects led</li>
-        <li><strong>30&ndash;40%</strong>less 3D effort from the tools I built for my team</li>
-        <li><strong>2 apps</strong>shipped on the Microsoft Store</li>
+        <li><strong>30&ndash;40%</strong>less 3D effort with tools I built for my team</li>
+        <li><strong>{{app_count}}</strong>apps shipped on my own</li>
       </ul>
-
-      <h3 class="sub">Career</h3>
-      <ol class="timeline">
-        <li><span class="when">2024 &ndash; now</span><strong>Senior XR R&amp;D Engineer (3D)</strong>
-          <span>Built five Unity Editor and AI tools now used by the 3D and development teams: an FBX-to-prefab pipeline, a procedural level generator, a team asset library, AI image-to-3D generation and storyboard-to-requirements. Leading the company's AI and automation work.</span></li>
-        <li><span class="when">2019 &ndash; 2024</span><strong>3D Design Team Lead, Senior XR Artist and Project Lead</strong>
-          <span>Led the 3D team on VR safety training and simulators (cranes, PPE, drones, road safety) and owned the Maya, Substance Painter and Unity pipeline: UVs, PBR, lightmapping, LODs and standalone Quest optimisation.</span></li>
-        <li><span class="when">2018</span><strong>3D Designer</strong>
-          <span>3D modelling, texturing and level design for VR and AR projects.</span></li>
-        <li><span class="when">2026</span><strong>Independent: CastXR and Quadsmith 3D</strong>
-          <span>Designed and built both apps on my own with AI-assisted development. CastXR's Unity SDK is free on the <a href="{{unity_sdk_url}}">Unity Asset Store</a>; CastXR for Unreal Engine is in development.</span></li>
-      </ol>
-
-      <h3 class="sub">Skills</h3>
-      <dl class="skills">
-        <div><dt>3D and texturing</dt><dd>Maya, Blender, Substance Painter, UV1/UV2, LODs, PBR, Bakery lightmapping, KeyShot</dd></div>
-        <div><dt>Unity and XR</dt><dd>Unity Editor tools, Meta Quest, Vive Focus 3, real-time simulation, VFX, standalone XR optimisation</dd></div>
-        <div><dt>AI for 3D</dt><dd>Hunyuan3D, TRELLIS, AI mocap, AI-driven shaders and VFX, MCP and CLI control of Blender and Unity</dd></div>
-        <div><dt>CAD and pipeline</dt><dd>Pixyz Studio and Review, Navisworks, 3D-to-Unity pipeline design, technical documentation, team leadership</dd></div>
-      </dl>
+      <div class="btns" style="margin-top:28px"><a class="btn ghost" href="about/">Career and skills <span class="arr" aria-hidden="true">&rarr;</span></a></div>
     </div>
   </div>
 </section>
 
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="contact">
+    <div class="contact rise">
       <div>
-        <h2>Let's talk</h2>
-        <p>Questions about an app, a tool idea, or a project you'd like help with? Email me and I'll get back to you.</p>
+        <h2>Write to me</h2>
+        <p>A question about an app, a bug, or an idea for a tool: email is the quickest way to reach me, and I read everything myself.</p>
       </div>
       <div class="btns">
-        <a class="btn" href="mailto:{{email}}">Email {{maker_first}}</a>
+        <a class="btn" href="mailto:{{email}}">Email {{maker_first}} <span class="arr" aria-hidden="true">&rarr;</span></a>
         <a class="btn ghost" href="{{github_url}}">GitHub</a>
       </div>
     </div>
   </div>
 </section>
+
+<dialog class="player" id="player" aria-label="Video">
+  <div class="player-in">
+    <video controls playsinline preload="none"></video>
+    <button class="player-x" type="button" aria-label="Close video">&times;</button>
+  </div>
+</dialog>

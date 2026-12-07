@@ -6,51 +6,103 @@
       "name": "Quadsmith 3D",
       "status": "available",
       "accent": "#ff7a1a",
-      "icon": {"from": "../website/brand/icon-256.png"},
-      "image": {"from": "../website/assets/img/chair-topology.webp"},
+      "icon": {
+        "from": "../website/brand/icon-256.png"
+      },
+      "image": {
+        "from": "../website/assets/img/chair-topology.webp"
+      },
       "image_alt": "A scanned chair rebuilt as clean quads",
       "category": "3D optimisation",
       "tagline": "Turn AI-generated and scanned 3D models into clean, game-ready quad meshes.",
       "summary": "Rebuilds millions of messy triangles as clean quads, bakes every texture back on, and exports LODs, collision and engine-ready files in one click.",
-      "tags": ["Retopology", "Texture baking", "LODs and collision", "Blender, Unity, Unreal"],
+      "tags": [
+        "Retopology",
+        "Texture baking",
+        "LODs and collision",
+        "Blender, Unity, Unreal"
+      ],
       "platform": "Windows 10 and 11",
       "price_note": "7-day free trial, then from {quadsmith_from_price}/month",
       "buttons": [
-        {"label": "Explore Quadsmith 3D", "href": "quadsmith-3d/"},
-        {"label": "Pricing", "href": "quadsmith-3d/#pricing", "ghost": true}
+        {
+          "label": "Explore Quadsmith 3D",
+          "href": "quadsmith-3d/"
+        },
+        {
+          "label": "Pricing",
+          "href": "quadsmith-3d/#pricing",
+          "ghost": true
+        }
       ],
       "site": {
         "dir": "../website",
-        "files": ["*.html", "third-party-notices.txt"],
-        "dirs": ["assets"],
-        "old_url": "https://gowthamvrxr.github.io/Quadsmith-3D"
-      }
+        "files": [
+          "*.html",
+          "third-party-notices.txt"
+        ],
+        "dirs": [
+          "assets"
+        ],
+        "old_url": "https://gowthamvrxr.github.io/Quadsmith-3D",
+        "studio_bar": true
+      },
+      "video": "assets/media/quadsmith-3d-trailer.mp4",
+      "video_poster": "assets/media/quadsmith-3d-trailer.jpg",
+      "video_length": "43 s"
     },
     {
       "slug": "castxr-viewer",
       "name": "CastXR Viewer",
       "status": "available",
       "accent": "#6d6af7",
-      "icon": {"from": "../../Claude Meta Steaming System/Windows/Store/Assets/Square150x150Logo.png"},
-      "image": {"from": "../../Claude Meta Steaming System/Website/grid-view-new.webp"},
+      "icon": {
+        "from": "../../Claude Meta Steaming System/Windows/Store/Assets/Square150x150Logo.png"
+      },
+      "image": {
+        "from": "../../Claude Meta Steaming System/Website/grid-view-new.webp"
+      },
       "image_alt": "CastXR Viewer showing three Meta Quest headsets live on one Windows PC",
       "category": "XR casting",
       "tagline": "See inside your VR app, live on a PC: every Meta Quest headset in the room on one screen.",
       "summary": "Drop the free Unity SDK into your VR app and each headset streams to Windows in under 100 ms, peer to peer. No capture cards, no cables, no code to write.",
-      "tags": ["Meta Quest 2, 3, 3S, Pro", "Under 100 ms", "Free Unity SDK", "Session recording"],
+      "tags": [
+        "Meta Quest 2, 3, 3S, Pro",
+        "Under 100 ms",
+        "Free Unity SDK",
+        "Session recording"
+      ],
       "platform": "Windows 10 and 11",
       "price_note": "Free for one headset; Pro from USD 150/year",
       "buttons": [
-        {"label": "Explore CastXR Viewer", "href": "castxr-viewer/"},
-        {"label": "Pricing", "href": "castxr-viewer/#pricing", "ghost": true}
+        {
+          "label": "Explore CastXR Viewer",
+          "href": "castxr-viewer/"
+        },
+        {
+          "label": "Pricing",
+          "href": "castxr-viewer/#pricing",
+          "ghost": true
+        }
       ],
       "site": {
         "dir": "../../Claude Meta Steaming System/Website",
-        "files": ["index.html", "manual.html", "privacy.html", "terms.html", "grid-view-new.webp", "grid-view-alt.webp",
-                  "expanded-view-new.webp", "list-view.webp", "manual-page.webp", "pricing-page.webp"],
+        "files": [
+          "index.html",
+          "manual.html",
+          "privacy.html",
+          "terms.html",
+          "grid-view-new.webp",
+          "grid-view-alt.webp",
+          "expanded-view-new.webp",
+          "list-view.webp",
+          "manual-page.webp",
+          "pricing-page.webp"
+        ],
         "dirs": [],
         "old_url": "https://gowthamvrxr.github.io/Questviewer",
-        "studio_bar": true
+        "studio_bar": true,
+        "skin": "skins/castxr-viewer.css"
       }
     }
   ]

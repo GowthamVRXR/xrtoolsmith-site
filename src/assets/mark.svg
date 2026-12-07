@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5eead4"/>
-      <stop offset="1" stop-color="#8b7cf6"/>
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset=".55" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#e879f9"/>
     </linearGradient>
     <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2b3445"/>
-      <stop offset="1" stop-color="#1b212d"/>
+      <stop offset="0" stop-color="#262c5c"/>
+      <stop offset="1" stop-color="#141838"/>
     </linearGradient>
     <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a4558"/>
-      <stop offset="1" stop-color="#252d3b"/>
+      <stop offset="0" stop-color="#343a78"/>
+      <stop offset="1" stop-color="#1d2250"/>
     </linearGradient>
   </defs>
   <!-- isometric cube: lit top face (the "tool" face), two shaded sides -->
@@ -21,5 +22,5 @@
   <path d="M20.5 12.5 L43.5 25.5 M43.5 12.5 L20.5 25.5" stroke="#0d1117" stroke-opacity=".35" stroke-width="1.4" fill="none"/>
   <!-- edges -->
   <path d="M32 6 L55 19 L55 45 L32 58 L9 45 L9 19 Z M9 19 L32 32 L55 19 M32 32 L32 58" fill="none"
-        stroke="#e9ecf1" stroke-opacity=".85" stroke-width="1.6" stroke-linejoin="round"/>
+        stroke="#eef0ff" stroke-opacity=".85" stroke-width="1.6" stroke-linejoin="round"/>
 </svg>

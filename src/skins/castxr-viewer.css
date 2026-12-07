@@ -1,0 +1,23 @@
+/* XR Toolsmith studio look for the CastXR Viewer pages (added by build.py to the copy on the
+   studio site only; the CastXR project's own files are untouched). CastXR keeps its violet. */
+:root{
+  --bg:#080b1d; --s1:#10142e; --s2:#161a3a; --s3:#1c2146; --surface:#10142e;
+  --line:#232a52; --line-2:#323a6b;
+  --text:#eef0ff; --muted:#a7adcf; --dim:#868cb8;
+  --r:6px;
+}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+header{background:rgba(8,11,29,.78)}
+header.stuck{background:rgba(8,11,29,.92)}
+.eyebrow,.kicker,th{font-family:"Cascadia Code","Cascadia Mono",ui-monospace,Consolas,monospace;text-transform:none;letter-spacing:0;font-weight:500}
+.eyebrow{font-size:13px;color:var(--muted)}
+.kicker{border:0;background:none;padding:0;border-radius:0;font-size:13px;color:var(--muted)}
+.btn,.btn-sm,.pcta{border-radius:4px}
+.btn-primary{background:#7C5CFF;box-shadow:none}
+.btn-primary:hover{box-shadow:none}
+.plan,.bento>div,.panel,.demo,.term,.frame{border-radius:6px}
+.badge{border-radius:3px}
+.hero h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;
+  text-decoration:underline;text-decoration-color:#7C5CFF;text-decoration-thickness:3px;text-underline-offset:.14em}
+.stats b,.demo .cnt{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--text)}

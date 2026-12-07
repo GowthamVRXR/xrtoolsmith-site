@@ -7,7 +7,9 @@ on Cloudflare Pages at `https://xrtoolsmith.pages.dev`.
 |---|---|
 | `studio.json` | Studio and maker details (name, email, links) |
 | `apps.json` | One entry per app: card text, pictures, prices, buttons, and where its own site lives |
-| `src/` | Page templates (`layout.html`, `home.html`, `app.html`, `404.html`) and `assets/` (style, logo) |
+| `src/` | Page templates (`layout.html`, `home.html`, `about.html`, `banner.html`, `app.html`, `404.html`) and `assets/` (style, `site.js`, logo) |
+| `src/skins/` | Extra styles added only to the studio-site copy of an app's own website (`"skin"` in `apps.json`) |
+| `media/` | Videos and their poster images, served from `/assets/media/`. Keep each file small (the trailer is 1.8 MB). |
 | `build.py` | Builds everything into `public/` |
 | `public/` | **The finished site.** This is the folder Cloudflare serves. Do not edit by hand. |
 
@@ -22,6 +24,9 @@ Then commit and push. Cloudflare publishes the new version within a minute.
 - **Change an app's text, price note or buttons:** edit `apps.json`.
 - **Quadsmith 3D pages:** edit `../website/_src`, run `../website/build_site.py`, then `build.py` here.
 - **CastXR Viewer pages:** edit `F:\Claude Projects\Claude Meta Steaming System\Website`, then `build.py` here.
+- **Career, skills and the About banner:** `src/about.html` (the full page) and `src/banner.html` (shared by
+  the home page and `/about/`).
+- **Reviews:** once real ones come in, add `"reviews": [{"quote": "...", "who": "..."}]` to an app in `apps.json`.
 - **Add a new app:** add an entry to `apps.json`. With its own website, give it a `site` block
   (folder, files, old address) like the other two. Without one, `build.py` makes a simple page
   from the card fields.

@@ -44,6 +44,13 @@ def esc(s):
 
 
 # --------------------------------------------------------------------------- page parts
+def dims(rel):
+    """ width="w" height="h" for an image under public/, so the page doesn't jump while it loads."""
+    from PySide6 import QtGui
+    size = QtGui.QImageReader(os.path.join(OUT, rel)).size()
+    return f' width="{size.width()}" height="{size.height()}"' if size.width() > 0 else ""
+
+
 def glyph(app, root):
     if app.get("icon"):
         return f'<img src="{root}{app["icon"]}" alt="" width="52" height="52">'
@@ -61,7 +68,7 @@ def card(app):
     soon = app["status"] != "available"
     status = ('<span class="status soon">Coming soon</span>' if soon
               else '<span class="status available">Available</span>')
-    media = (f'<img src="{app["image"]}" alt="{esc(app.get("image_alt", ""))}" loading="lazy">' if app.get("image")
+    media = (f'<img src="{app["image"]}" alt="{esc(app.get("image_alt", ""))}"{dims(app["image"])} loading="lazy">' if app.get("image")
              else f'<div class="placeholder">{esc(app["name"])}</div>')
     chips = "".join(f'<span class="chip">{esc(t)}</span>' for t in app.get("tags", []))
     meta = " · ".join(x for x in (app.get("platform", ""), app.get("price_note", "")) if x)
@@ -77,11 +84,19 @@ def card(app):
         body.append(f"<p>{esc(summary)}</p>")
     if chips:
         body.append(f'<div class="chips">{chips}</div>')
+    for r in app.get("reviews", []):   # add {"quote": "...", "who": "..."} to apps.json once real reviews come in
+        body.append(f'<blockquote class="review"><p>{esc(r["quote"])}</p><cite>{esc(r["who"])}</cite></blockquote>')
+    play = ""
+    if app.get("video"):
+        play = (f'<button class="play" type="button" data-video="{app["video"]}" data-poster="{app.get("video_poster", "")}" '
+                f'data-title="{esc(app["name"])}">'
+                f'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
+                f'Watch it work <span>{esc(app.get("video_length", ""))}</span></button>')
     return f"""      <article class="app" style="--app: {app['accent']}">
         {status}
-        <a class="app-media" href="{app_href(app)}" tabindex="-1" aria-hidden="true">{media}</a>
+        <div class="app-media"><a href="{app_href(app)}" tabindex="-1" aria-hidden="true">{media}</a>{play}</div>
         <div class="app-body">
-          <div class="app-title">{glyph(app, "")}<div><h3><a href="{app_href(app)}" style="color:inherit">{esc(app['name'])}</a></h3><span class="cat">{esc(app.get('category', ''))}</span></div></div>
+          <div class="app-title">{glyph(app, "")}<div><h3><a href="{app_href(app)}">{esc(app['name'])}</a></h3><span class="cat">{esc(app.get('category', ''))}</span></div></div>
           {''.join(body)}
           <div class="app-foot">{f'<div class="meta">{esc(meta)}</div>' if meta else ''}<div class="btns">{btns}</div></div>
         </div>
@@ -134,11 +149,11 @@ def write(rel, text):
     print("built", rel.replace(os.sep, "/"))
 
 
-STUDIO_BAR = ('<div style="background:#0d1016;border-bottom:1px solid #2a3140;font:500 13px/1 Segoe UI,system-ui,sans-serif;'
-              'padding:9px 16px;display:flex;gap:14px;align-items:center;justify-content:center;position:relative;z-index:1000">'
-              '<a href="{root}" style="color:#5eead4;text-decoration:none;font-weight:650">XR Toolsmith</a>'
-              '<span style="color:#78828f">{name} is part of the XR Toolsmith family of apps.</span>'
-              '<a href="{root}#apps" style="color:#a3acba;text-decoration:none">All apps &rarr;</a></div>')
+STUDIO_BAR = ('<div style="background:#080b1d;border-bottom:1px solid #232a52;font:500 13px/1.3 Segoe UI,system-ui,sans-serif;'
+              'padding:0 16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;position:relative;z-index:1000">'
+              '<a href="{root}" style="color:#eef0ff;text-decoration:none;font-weight:650;padding:10px 0">&#9672; XR Toolsmith</a>'
+              '<span style="color:#868cb8">{name} is one of the XR Toolsmith apps.</span>'
+              '<a href="{root}#apps" style="color:#8fbcff;text-decoration:none;padding:10px 0">All apps &rarr;</a></div>')
 
 
 def copy_site(app, studio):
@@ -162,6 +177,9 @@ def copy_site(app, studio):
                 if f.endswith(".html") and site.get("studio_bar"):
                     bar = STUDIO_BAR.format(root="../", name=html.escape(app["name"]))
                     text = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + bar, text, count=1)
+                if f.endswith(".html") and site.get("skin"):
+                    css = open(os.path.join(SRC, site["skin"]), encoding="utf-8").read()
+                    text = text.replace("</head>", f"<style>{css}</style>\n</head>", 1)
                 open(out, "w", encoding="utf-8", newline="\n").write(text)
             else:
                 shutil.copy(f, out)
@@ -192,9 +210,15 @@ def hero_tiles(apps):
     shown = [a for a in apps if a.get("image")][:2]
     out = []
     for cls, a in zip(("t1", "t2"), shown):
-        out.append(f'<a class="tile {cls}" href="{app_href(a)}" tabindex="-1"><img src="{a["image"]}" alt="">'
+        out.append(f'<a class="tile {cls}" href="{app_href(a)}" tabindex="-1"><img src="{a["image"]}" alt=""{dims(a["image"])}>'
                    f'<span class="label">{esc(a["name"])}</span></a>')
     return "\n      ".join(out)
+
+
+def hero_strip(apps):
+    """Phones only: the apps as a small strip right under the headline."""
+    return "".join(f'<a href="{app_href(a)}"><img src="{a["image"]}" alt=""{dims(a["image"])}><span>{esc(a["name"])}</span></a>'
+                   for a in apps if a.get("image"))
 
 
 def images(studio):
@@ -216,14 +240,14 @@ def images(studio):
         img.save(os.path.join(assets, name))
 
     icon(32, 0, None, "favicon-32.png")
-    icon(180, 22, "#0d1016", "apple-touch-icon.png")
+    icon(180, 22, "#080b1d", "apple-touch-icon.png")
 
     w, h = 1200, 630
     img = QtGui.QImage(w, h, QtGui.QImage.Format_RGB32)
     p = QtGui.QPainter(img)
     p.setRenderHints(QtGui.QPainter.Antialiasing | QtGui.QPainter.TextAntialiasing)
-    p.fillRect(0, 0, w, h, QtGui.QColor("#0d1016"))
-    for cx, cy, col in ((260, 160, QtGui.QColor(94, 234, 212, 60)), (1000, 120, QtGui.QColor(139, 124, 246, 70))):
+    p.fillRect(0, 0, w, h, QtGui.QColor("#080b1d"))
+    for cx, cy, col in ((260, 160, QtGui.QColor(96, 165, 250, 60)), (1000, 120, QtGui.QColor(168, 85, 247, 80))):
         g = QtGui.QRadialGradient(cx, cy, 520)
         g.setColorAt(0, col)
         g.setColorAt(1, QtGui.QColor(0, 0, 0, 0))
@@ -240,17 +264,17 @@ def images(studio):
     f.setWeight(QtGui.QFont.Bold)
     p.setFont(f)
     fm = QtGui.QFontMetricsF(f)
-    p.setPen(QtGui.QColor("#e9ecf1"))
+    p.setPen(QtGui.QColor("#eef0ff"))
     p.drawText(QtCore.QPointF(380, 318), "XR ")
     g = QtGui.QLinearGradient(380, 0, 900, 0)
-    g.setColorAt(0, QtGui.QColor("#5eead4"))
-    g.setColorAt(1, QtGui.QColor("#8b7cf6"))
+    g.setColorAt(0, QtGui.QColor("#60a5fa"))
+    g.setColorAt(1, QtGui.QColor("#e879f9"))
     p.setPen(QtGui.QPen(QtGui.QBrush(g), 1))
     p.drawText(QtCore.QPointF(380 + fm.horizontalAdvance("XR "), 318), "Toolsmith")
     f2 = QtGui.QFont("Segoe UI")
     f2.setPixelSize(36)
     p.setFont(f2)
-    p.setPen(QtGui.QColor("#a3acba"))
+    p.setPen(QtGui.QColor("#a7adcf"))
     p.drawText(QtCore.QPointF(384, 380), studio["tagline"])
     p.end()
     img.save(os.path.join(assets, "social-card.png"))
@@ -263,6 +287,8 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
     os.makedirs(os.path.join(OUT, "assets", "apps"), exist_ok=True)
+    if os.path.isdir(os.path.join(HERE, "media")):
+        shutil.copytree(os.path.join(HERE, "media"), os.path.join(OUT, "assets", "media"))
     for app in apps:
         place_media(app)
         if app.get("site"):
@@ -282,6 +308,7 @@ def main():
         "maker_initials": "".join(w[0] for w in studio["maker"].split()[:2]).upper(),
         "app_cards": "\n".join(card(a) for a in apps),
         "hero_tiles": hero_tiles(apps),
+        "hero_strip": hero_strip(apps),
         "footer_apps": "\n".join(f'        <a href="{{{{root}}}}{app_href(a)}">{esc(a["name"])}</a>' for a in apps),
         "footer_links": "\n".join(f'        <a href="{esc(u)}">{n}</a>' for n, u in links if u)
                         + f'\n        <a href="mailto:{studio["email"]}">Email</a>',
@@ -292,8 +319,10 @@ def main():
     # the footer's app links carry {{root}}, so put them in before the page's root is filled in
     layout = layout.replace("{{footer_apps}}", cfg.pop("footer_apps"))
     url = studio["site_url"]
+    banner = open(os.path.join(SRC, "banner.html"), encoding="utf-8").read()
 
-    home = open(os.path.join(SRC, "home.html"), encoding="utf-8").read()
+    home = open(os.path.join(SRC, "home.html"), encoding="utf-8").read().replace(
+        "{{about_banner}}", banner.replace("{{banner_h}}", "h2"))
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": studio["name"], "url": url + "/",
           "logo": url + "/assets/apple-touch-icon.png", "founder": {"@type": "Person", "name": studio["maker"]},
           "email": studio["email"]}
@@ -301,6 +330,12 @@ def main():
     write("index.html", render(layout, home, cfg, "", f'{studio["name"]}: {studio["tagline"]}',
                                studio["description"], url + "/"))
     cfg["head_extra"] = ""
+    about = open(os.path.join(SRC, "about.html"), encoding="utf-8").read().replace(
+        "{{about_banner}}", banner.replace("{{banner_h}}", "h1"))
+    write(os.path.join("about", "index.html"),
+          render(layout, about, cfg, "../", f'About {studio["maker"]} | {studio["name"]}',
+                 f'{studio["maker"]}: {studio["maker_role"]} and 3D technical artist, maker of the {studio["name"]} apps.',
+                 url + "/about/"))
     for app in apps:
         if app.get("site"):
             continue
@@ -312,7 +347,7 @@ def main():
                              studio["description"], url + "/404.html"))
 
     # Cloudflare Pages extras
-    pages = [url + "/"] + [f"{url}/{a['slug']}/" for a in apps]
+    pages = [url + "/", url + "/about/"] + [f"{url}/{a['slug']}/" for a in apps]
     for a in apps:
         if a.get("site"):
             pages += [f"{url}/{a['slug']}/{os.path.basename(f)}".replace("/index.html", "/")
@@ -322,7 +357,7 @@ def main():
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {url}/sitemap.xml\n")
     write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
           "  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n"
-          "/assets/*\n  Cache-Control: public, max-age=604800\n\n/quadsmith-3d/assets/*\n  Cache-Control: public, max-age=604800\n")
+          "/assets/*\n  Cache-Control: public, max-age=604800\n\n/quadsmith-3d/assets/*\n  Cache-Control: public, max-age=604800\n\n/castxr-viewer/*.webp\n  Cache-Control: public, max-age=604800\n")
     write("_redirects", "/quadsmith /quadsmith-3d/ 301\n/quadsmith3d /quadsmith-3d/ 301\n/castxr /castxr-viewer/ 301\n")
 
     if not studio.get("linkedin_url"):
