@@ -1,0 +1,211 @@
+{
+ "viking": {
+  "category": "games",
+  "title": "Viking warrior",
+  "kind": "Character, AI-generated (TRELLIS)",
+  "source_triangles": 489294,
+  "faces": 14583,
+  "quads": 14541,
+  "deviation_pct": 0.2574,
+  "quality_score": 83.0,
+  "seconds": {
+   "load": 2.5,
+   "retopology": 26.4,
+   "unwrap": 0.4,
+   "bake": 6.3,
+   "export": 0.49,
+   "total": 36.95
+  },
+  "seconds_total": 36.95
+ },
+ "mech": {
+  "category": "games",
+  "title": "Battle mech",
+  "kind": "Hard-surface robot, AI-generated (TRELLIS)",
+  "source_triangles": 475588,
+  "faces": 19330,
+  "quads": 19070,
+  "deviation_pct": 0.3293,
+  "quality_score": 75.9,
+  "seconds": {
+   "load": 3.21,
+   "retopology": 44.12,
+   "unwrap": 1.27,
+   "bake": 5.92,
+   "export": 0.64,
+   "total": 56.09
+  },
+  "seconds_total": 56.09
+ },
+ "tank": {
+  "category": "games",
+  "title": "Twin-cannon tank",
+  "kind": "Vehicle, AI-generated",
+  "source_triangles": 498590,
+  "faces": 13362,
+  "quads": 13146,
+  "deviation_pct": 0.1787,
+  "quality_score": 71.4,
+  "seconds": {
+   "load": 2.59,
+   "retopology": 46.94,
+   "unwrap": 1.03,
+   "bake": 6.07,
+   "export": 0.42,
+   "total": 57.95
+  },
+  "seconds_total": 57.95
+ },
+ "engine": {
+  "category": "industry",
+  "title": "V6 engine block",
+  "kind": "Industrial 3D scan (Artec)",
+  "source_triangles": 2786826,
+  "faces": 24224,
+  "quads": 23928,
+  "deviation_pct": 0.1959,
+  "quality_score": 74.6,
+  "seconds": {
+   "load": 10.58,
+   "retopology": 51.61,
+   "unwrap": 0.63,
+   "bake": 5.69,
+   "export": 0.57,
+   "total": 71.38
+  },
+  "seconds_total": 71.38
+ },
+ "chair": {
+  "category": "industry",
+  "title": "Office chair",
+  "kind": "Product 3D scan (Artec)",
+  "source_triangles": 500000,
+  "faces": 14576,
+  "quads": 14566,
+  "deviation_pct": 0.0139,
+  "quality_score": 95.2,
+  "seconds": {
+   "load": 1.82,
+   "retopology": 17.28,
+   "unwrap": 0.38,
+   "bake": 4.86,
+   "export": 0.36,
+   "total": 25.63
+  },
+  "seconds_total": 25.63
+ },
+ "sofa": {
+  "category": "xr",
+  "title": "Leather sofa",
+  "kind": "Furniture for AR shopping, 1.5M triangles",
+  "source_triangles": 1500000,
+  "faces": 4851,
+  "quads": 4819,
+  "deviation_pct": 0.1623,
+  "quality_score": 93.4,
+  "seconds": {
+   "load": 6.68,
+   "retopology": 20.1,
+   "unwrap": 0.58,
+   "bake": 8.77,
+   "export": 0.45,
+   "total": 37.97
+  },
+  "seconds_total": 37.97
+ },
+ "ruin": {
+  "category": "vfx",
+  "title": "Overgrown ruin",
+  "kind": "Set dressing, AI-generated (TRELLIS)",
+  "source_triangles": 498509,
+  "faces": 11471,
+  "quads": 11297,
+  "deviation_pct": 0.4514,
+  "quality_score": 73.8,
+  "seconds": {
+   "load": 2.84,
+   "retopology": 27.29,
+   "unwrap": 0.95,
+   "bake": 6.5,
+   "export": 0.51,
+   "total": 39.0
+  },
+  "seconds_total": 39.0
+ },
+ "island": {
+  "category": "vfx",
+  "title": "Mountain island",
+  "kind": "Environment, 2.9M triangles",
+  "source_triangles": 2888250,
+  "faces": 11201,
+  "quads": 11101,
+  "deviation_pct": 0.116,
+  "quality_score": 83.4,
+  "seconds": {
+   "load": 15.17,
+   "retopology": 48.12,
+   "unwrap": 0.26,
+   "bake": 9.84,
+   "export": 0.55,
+   "total": 76.45
+  },
+  "seconds_total": 76.45
+ },
+ "city": {
+  "category": "render",
+  "title": "Old-town block",
+  "kind": "Architecture, AI-generated",
+  "source_triangles": 469017,
+  "faces": 19028,
+  "quads": 18850,
+  "deviation_pct": 0.3109,
+  "quality_score": 82.6,
+  "seconds": {
+   "load": 2.33,
+   "retopology": 40.9,
+   "unwrap": 0.86,
+   "bake": 6.71,
+   "export": 0.44,
+   "total": 52.1
+  },
+  "seconds_total": 52.1
+ },
+ "house": {
+  "category": "render",
+  "title": "Fairy-tale house",
+  "kind": "Stylized scene, AI-generated (Pixal3D)",
+  "source_triangles": 991631,
+  "faces": 14729,
+  "quads": 14613,
+  "deviation_pct": 0.2111,
+  "quality_score": 79.0,
+  "seconds": {
+   "load": 5.22,
+   "retopology": 34.78,
+   "unwrap": 0.75,
+   "bake": 6.67,
+   "export": 0.59,
+   "total": 49.26
+  },
+  "seconds_total": 49.26
+ },
+ "warehouse": {
+  "category": "industry",
+  "title": "Warehouse",
+  "kind": "Building, AI-generated",
+  "source_triangles": 281516,
+  "faces": 7730,
+  "quads": 7726,
+  "deviation_pct": 0.3009,
+  "quality_score": 94.3,
+  "seconds": {
+   "load": 1.67,
+   "retopology": 30.08,
+   "unwrap": 0.16,
+   "bake": 7.31,
+   "export": 0.3,
+   "total": 40.25
+  },
+  "seconds_total": 40.25
+ }
+}

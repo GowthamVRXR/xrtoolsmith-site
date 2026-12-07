@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadsmith 3D for VFX, film and animation</title>
+<meta name="description" content="Clean quad base meshes from AI concepts and scans for set dressing, previs, crowds and environments, ready for Maya, Houdini and ZBrush.">
+<link rel="canonical" href="https://xrtoolsmith.pages.dev/quadsmith-3d/for-vfx.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12151B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quadsmith 3D for VFX, film and animation">
+<meta property="og:description" content="Clean quad base meshes from AI concepts and scans for set dressing, previs, crowds and environments, ready for Maya, Houdini and ZBrush.">
+<meta property="og:url" content="https://xrtoolsmith.pages.dev/quadsmith-3d/for-vfx.html">
+<meta property="og:image" content="https://xrtoolsmith.pages.dev/quadsmith-3d/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="theme-vfx">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="Quadsmith 3D home">
+      <img src="assets/mark.svg" alt="" width="34" height="34">
+      <span>Quadsmith <b>3D</b></span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav">
+      <a href="index.html#features">Features</a>
+      <a href="showcase.html" aria-current="page">Showcase</a>
+      <a href="guide.html">User guide</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="btn small" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<link rel="stylesheet" href="assets/showcase.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<section class="sc-hero">
+  <div class="wrap">
+    <span class="sc-tag">VFX, film and animation</span>
+    <h1>Concepts to set dressing, <em>overnight.</em></h1>
+    <p class="lead">AI concept models and photogrammetry are fast to make and painful to use. Quadsmith 3D gives you clean, subdividable quad meshes with baked maps, ready for set dressing, previs, crowds and environment work.</p>
+    <div class="btns"><a class="btn" href="index.html#pricing">Start 7-day free trial</a><a class="btn ghost" href="#models">Explore the models</a></div>
+    <nav class="ind-nav" aria-label="Industries"><a href="for-games.html">Games</a><a href="for-industry.html">Industry</a><a href="for-xr.html">XR & AR</a><a href="for-vfx.html" aria-current="page">VFX & Film</a><a href="for-render.html">Render & Archviz</a></nav>
+  </div>
+</section>
+
+<section id="models" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sc" data-showcase="island,ruin">
+      <div class="sc-tabs" role="group" aria-label="Models"></div>
+      <div class="sc-main">
+        <div class="stage is-split">
+          <canvas aria-label="Interactive 3D comparison. Drag to rotate, drag the handle to compare."></canvas>
+          <div class="split-labels"><span>Original</span><span>Quadsmith 3D</span></div>
+          <div class="split-handle" tabindex="0" role="slider" aria-label="Compare original and result" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"></div>
+          <div class="loading" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="sc-bar">
+          <div class="sc-modes" role="group" aria-label="View">
+            <button data-v="split" aria-pressed="true">Compare</button>
+            <button data-v="before" aria-pressed="false">Original</button>
+            <button data-v="final" aria-pressed="false">Result</button>
+            <button data-v="clay" aria-pressed="false">Topology</button>
+          </div>
+          <label class="sc-edges"><input type="checkbox" checked> Quad edges</label>
+        </div>
+        <dl class="sc-stats">
+          <div><dt>Original</dt><dd class="st-src">-</dd></div>
+          <div><dt>Result faces</dt><dd class="st-faces accent">-</dd></div>
+          <div><dt>Quads</dt><dd class="st-quads">-</dd></div>
+          <div><dt>Avg. deviation</dt><dd class="st-dev">-</dd></div>
+          <div><dt>Time</dt><dd class="st-time">-</dd></div>
+        </dl>
+        <p class="sc-note">Real results, untouched: each model was optimized once with the face count shown, and its textures were reduced to 1024 pixels for this page. The original is shown reduced for the web, with its colours. Deviation is the average distance from the original surface as a percentage of the model's size.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head"><h2>Why vfx teams use it</h2></div>
+    <div class="why"><div class="card"><h3>Subdivision-ready quads</h3><p>Even quads with loops that follow the form, so meshes subdivide cleanly and take sculpting and displacement.</p></div><div class="card"><h3>Heavy environments, tamed</h3><p>Multi-million-triangle terrains and ruins come down to a size your layout and lighting tools stay fast with.</p></div><div class="card"><h3>Fits the pipeline</h3><p>OBJ and FBX with quads for Maya, Houdini and ZBrush, plus a command line for render-farm style batch jobs.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:900px">
+    <div class="head"><h2>Recommended settings</h2><p>A good starting point. Every option can be changed per model.</p></div>
+    <table class="recipe"><tr><th>Preset</th><td><b>Hero</b> 30k for close-ups, <b>Environment</b> 10k for set dressing</td></tr><tr><th>Textures</th><td>4096 or 8192 with supersampling for film-resolution detail</td></tr><tr><th>Extras</th><td>Height map for displacement, symmetry for costumes and creatures</td></tr><tr><th>Export</th><td>Maya (Arnold), Houdini, ZBrush or Blender pack, OBJ with quads</td></tr></table>
+  </div>
+</section>
+
+<section class="sc-cta alt">
+  <div class="wrap">
+    <h2>Try it on your own models.</h2>
+    <p class="lead" style="margin:0 auto 6px">Every feature, unlimited optimizations, free for 7 days.</p>
+    <div class="btns"><a class="btn" href="index.html#pricing">See plans</a><a class="btn ghost" href="showcase.html">All industries</a></div>
+  </div>
+</section>
+<script type="module" src="assets/showcase3d.js"></script>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/mark.svg" alt="" width="40" height="40">
+      <div>
+        <strong>Quadsmith 3D</strong>
+        <p>Clean, game-ready quad meshes from dense AI models and 3D scans. Runs on your own PC.</p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+        <a href="changelog.html">What's new</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="guide.html">User guide</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/issues">Report a problem</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="terms.html">Terms &amp; licence</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="refund.html">Refund policy</a>
+        <a href="licenses.html">Open-source credits</a>
+      </div>
+      <div>
+        <h4>XR Toolsmith</h4>
+        <a href="https://xrtoolsmith.pages.dev/">All apps</a>
+        <a href="https://xrtoolsmith.pages.dev/#about">About the maker</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; 2026 Gowtham Baskaran. All rights reserved. Part of <a href="https://xrtoolsmith.pages.dev/">XR Toolsmith</a>.</span>
+    <span>Payments are processed by Dodo Payments, our merchant of record.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

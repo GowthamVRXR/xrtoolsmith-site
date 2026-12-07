@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide | Quadsmith 3D</title>
+<meta name="description" content="How to install Quadsmith 3D, optimize your first model, tune the settings and export for Unity, Unreal, Blender and other tools.">
+<link rel="canonical" href="https://xrtoolsmith.pages.dev/quadsmith-3d/guide.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12151B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="User guide | Quadsmith 3D">
+<meta property="og:description" content="How to install Quadsmith 3D, optimize your first model, tune the settings and export for Unity, Unreal, Blender and other tools.">
+<meta property="og:url" content="https://xrtoolsmith.pages.dev/quadsmith-3d/guide.html">
+<meta property="og:image" content="https://xrtoolsmith.pages.dev/quadsmith-3d/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="Quadsmith 3D home">
+      <img src="assets/mark.svg" alt="" width="34" height="34">
+      <span>Quadsmith <b>3D</b></span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav">
+      <a href="index.html#features">Features</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="guide.html" aria-current="page">User guide</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="btn small" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="doc-hero">
+  <div class="wrap">
+    <h1>User guide</h1>
+    <p>Everything you need to go from a dense model to a finished asset. New here? Read <a href="#install">Install</a> and <a href="#first">Your first model</a>; the rest is reference for when you need it.</p>
+  </div>
+</div>
+<div class="wrap doc">
+  <aside class="toc">
+    <h4>On this page</h4>
+    <a href="#install">Install</a>
+    <a href="#first">Your first model</a>
+    <a href="#workspace">The workspace</a>
+    <a href="#settings">Settings</a>
+    <a href="#flow">Topology and edge flow</a>
+    <a href="#textures">Textures and de-lighting</a>
+    <a href="#lods">LODs and collision</a>
+    <a href="#uv">UVs and pivot</a>
+    <a href="#export">Save and export</a>
+    <a href="#inputs">Scans, splats and AI models</a>
+    <a href="#print">3D printing</a>
+    <a href="#plugins">Plugins and automation</a>
+    <a href="#cli">Command line</a>
+    <a href="#shortcuts">Keyboard shortcuts</a>
+    <a href="#licence">Subscription and licence</a>
+    <a href="#limits">Good to know</a>
+  </aside>
+  <article class="prose">
+    <h2 id="install">Install</h2>
+    <ol>
+      <li>Download the installer from the <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">download page</a> (or get Quadsmith 3D from the Microsoft Store when it is listed).</li>
+      <li>Run <code>Quadsmith3D-Setup.exe</code>. It installs for your Windows user only, so no administrator password is needed. You can add a desktop icon and the command-line tool during setup.</li>
+      <li>Start <b>Quadsmith 3D</b> from the Start menu and enter the licence key from your trial or subscription email (see <a href="#licence">Subscription and licence</a>).</li>
+    </ol>
+    <div class="callout"><p>If Windows SmartScreen says "Windows protected your PC", choose <b>More info</b> and then <b>Run anyway</b>. This appears for new apps until Windows has seen enough downloads of them.</p></div>
+
+    <h2 id="first">Your first model</h2>
+    <ol>
+      <li><b>Add a model.</b> Drag a file onto the window, or press <kbd>Ctrl</kbd>+<kbd>I</kbd>. It appears in the <b>Hierarchy</b> panel and in the left viewport.</li>
+      <li><b>Choose a preset</b> at the top of <b>Settings</b>. <i>Prop</i> suits most objects. <i>Character</i> and <i>Hero</i> give more faces.</li>
+      <li><b>Press Optimize</b> (<kbd>F5</kbd>). The log shows each step. The result opens in the right viewport, next to the original.</li>
+      <li><b>Check it.</b> Press <kbd>W</kbd> for wireframe and <kbd>C</kbd> to compare versions, and use the view modes (<kbd>1</kbd>&ndash;<kbd>9</kbd>) to look at colour, clay, normal map, quality and deviation.</li>
+      <li><b>Export</b> from the <b>Save / Export</b> panel (<kbd>Ctrl</kbd>+<kbd>E</kbd>), or open the <code>optimized</code> folder next to your model. Every run already writes a GLB, an FBX, an OBJ and the textures.</li>
+    </ol>
+
+    <h2 id="workspace">The workspace</h2>
+    <p>Panels can be moved, stacked as tabs or floated anywhere. The default layout:</p>
+    <table>
+      <tr><th>Panel</th><th>What it is for</th></tr>
+      <tr><td>Project</td><td>Save and reopen a whole session (<code>.mopt</code> file) with its models, settings and results.</td></tr>
+      <tr><td>Hierarchy</td><td>Your models, every optimized version under its original, and the saved cameras.</td></tr>
+      <tr><td>Settings</td><td>Preset, face count, texture size and every processing option.</td></tr>
+      <tr><td>Run</td><td>Optimize, Cancel and progress.</td></tr>
+      <tr><td>Save / Export</td><td>Write the result for other applications and formats.</td></tr>
+      <tr><td>3D Print</td><td>Make a watertight, printable solid and check its size.</td></tr>
+      <tr><td>Reduction preview</td><td>Shows the face count at which the shape starts to break.</td></tr>
+      <tr><td>UV layout</td><td>The texture layout (UV 1) and the lightmap layout (UV 2) of the result.</td></tr>
+    </table>
+    <p>Change the look under <b>View &gt; Theme</b>. Five themes are included. <b>View &gt; Keyboard shortcuts</b> (<kbd>F1</kbd>) lists every key.</p>
+
+    <h2 id="settings">Settings</h2>
+    <table>
+      <tr><th>Setting</th><th>What it does</th></tr>
+      <tr><td>Preset</td><td>Sets the face count, texture size, LODs and edge handling in one go. Change any value and the preset shows "Custom".</td></tr>
+      <tr><td>Faces</td><td>Target number of faces (quads) in the result.</td></tr>
+      <tr><td>Texture size</td><td>512 to 8192 pixels. 2048 is a good default for props.</td></tr>
+      <tr><td>Engine</td><td><i>Auto</i> picks the best method for each model. <i>Adaptive</i> uses fewer faces on flat areas. <i>Projection</i> builds a plain blockout with the texture projected onto it.</td></tr>
+      <tr><td>Hard surface</td><td>Keeps crisp edges on mechanical models.</td></tr>
+      <tr><td>Symmetry</td><td>Mirrors the topology of symmetric models, so both sides match exactly.</td></tr>
+      <tr><td>Supersample</td><td>Bakes at 2&times; or 4&times; and scales down, for smoother edges in the textures.</td></tr>
+      <tr><td>Remove bottom / back</td><td>Deletes faces nobody will see, such as the underside of a model standing on the ground.</td></tr>
+      <tr><td>Camera culling</td><td>Add cameras in the viewport, and faces not visible from any of them are removed.</td></tr>
+    </table>
+    <table>
+      <tr><th>Preset</th><th>Faces</th><th>Textures</th><th>LODs</th><th>Good for</th></tr>
+      <tr><td>Prop</td><td>3,000</td><td>2K</td><td>3</td><td>small scene objects</td></tr>
+      <tr><td>Character</td><td>15,000</td><td>4K</td><td>3</td><td>characters and creatures</td></tr>
+      <tr><td>Hard surface</td><td>8,000</td><td>2K</td><td>3</td><td>vehicles, weapons, machines</td></tr>
+      <tr><td>Environment</td><td>10,000</td><td>4K</td><td>4</td><td>rocks, terrain pieces, buildings</td></tr>
+      <tr><td>Mobile</td><td>1,500</td><td>1K</td><td>3</td><td>tight budgets</td></tr>
+      <tr><td>Hero</td><td>30,000</td><td>4K</td><td>4</td><td>close-up assets</td></tr>
+    </table>
+
+    <h2 id="flow">Topology and edge flow</h2>
+    <p>Quadsmith 3D builds an even quad layout that follows the curvature of the model. It then checks the result against the original: how far the surface has moved, and whether the outline seen from 24 directions still matches. If thin parts would break off or openings would close up, it tries another method automatically. The log says which method was used and why.</p>
+    <ul>
+      <li><b>Clean scans and sculpts</b> are remeshed directly on their surface, for the cleanest loops.</li>
+      <li><b>AI-generated models</b> often have hidden inner layers and loose pieces. These are sealed into one clean outer shell first, so no faces are wasted inside.</li>
+      <li><b>Paint density</b> (<kbd>P</kbd>): brush over areas such as a face or hands to give them four times the faces. The brush size is a number you can type.</li>
+      <li><b>Find break point</b> (<kbd>Ctrl</kbd>+<kbd>B</kbd>) shows how low you can go before the shape suffers.</li>
+      <li>More faces always give cleaner loops on models with thin parts such as leaves or filigree.</li>
+    </ul>
+
+    <h2 id="textures">Textures and de-lighting</h2>
+    <p>Every map of the original is baked onto the new mesh: base colour, normal (the original geometry plus its own normal map), roughness, metallic, emissive, ambient occlusion and height. You also get an ORM map (R = AO, G = roughness, B = metallic) and a Unity mask map (R = metallic, G = AO, B = detail or height, A = smoothness).</p>
+    <p><b>Remove baked lighting</b> (Settings, 0 to 1): AI textures and photo scans often have the shadows and highlights of the scene painted in. Quadsmith 3D estimates the light from the shape of the model, including cast shadows, and divides it out of the base colour. It only removes what the lighting can explain, so textures without baked light are left alone. The removed light is saved as <code>_removed_lighting.png</code> so you can see what changed.</p>
+
+    <h2 id="lods">LODs and collision</h2>
+    <p><b>Levels of detail:</b> set LODs to 2 or more and each level gets about half the triangles of the one before (adjustable). They are written as one GLB and FBX with a LOD group, plus separate OBJ files.</p>
+    <p><b>Collision:</b> choose <i>Hull</i> for one convex shape or <i>Parts</i> for several convex pieces (up to 64). They are named so that Unity and Unreal import them as colliders straight away. View mode 9 shows them over the model.</p>
+
+    <h2 id="uv">UVs and pivot</h2>
+    <p><b>UV settings</b> (Settings): choose straight charts that follow the quads or organic charts, the seam angle where a new shell starts, the padding between shells, and a fixed <b>texel density</b> in pixels per unit so a whole set of assets matches. Shells are turned square to U and V by default, and <b>Straighten quad rows</b> makes grids of quads into straight rows and columns. Shells are never mirrored, so normal maps light correctly in every engine.</p>
+    <p><b>UV Layout panel:</b> click a shell to select it (Ctrl+click for more). <b>Orient</b>, <b>Straighten</b>, <b>Relax</b> (unfold again with less stretching), <b>Match density</b>, <b>Rotate 90</b> and <b>Pack</b> work on the selected shells, or on all of them. <b>Distortion</b> colours stretched areas, and <b>Checker</b> puts a checker texture on the 3D model. <b>Undo</b> and <b>Reset</b> are there too. When the layout is right, <b>Re-bake with these UVs</b> bakes every map again onto it as a new version, with the mesh unchanged.</p>
+    <p><b>Pivot:</b> keep the file's origin, use the centre or the bottom centre of the result (props and buildings stand on the ground), or set a custom point: type X, Y, Z or press <b>Pick</b> and click the model. A small axis cross shows where it is. By default the model moves so the pivot sits at 0, 0, 0. <b>Keep the model in place</b> instead leaves it where it was and moves only the GLB / FBX object's origin. Save / Export can change the pivot later without optimising again.</p>
+
+    <h2 id="export">Save and export</h2>
+    <p>The <b>Save / Export</b> panel writes the current result again, without optimizing again, for any mix of applications and formats:</p>
+    <table>
+      <tr><th>Group</th><th>Targets</th></tr>
+      <tr><td>Game engines</td><td>Unity (URP, HDRP, Built-in), Unreal Engine, Godot 4, Roblox, O3DE, CryEngine</td></tr>
+      <tr><td>Modelling</td><td>Blender, Maya, 3ds Max, Cinema 4D, Houdini, ZBrush</td></tr>
+      <tr><td>Texturing / UV</td><td>Substance 3D Painter, Marmoset Toolbag, 3DCoat, RizomUV</td></tr>
+      <tr><td>Web</td><td>Sketchfab and web viewers (GLB)</td></tr>
+    </table>
+    <ul>
+      <li><b>Formats:</b> FBX, GLB, glTF, OBJ, STL, 3MF, COLLADA, OFF and VTK. GLB always carries its textures inside. 3MF carries the colours of the texture for colour printing. STL, OFF and VTK have no textures.</li>
+      <li><b>Textures:</b> <i>Separate files</i> (default) or <i>Embed in model</i>.</li>
+      <li><b>PBR + mask map</b> (default) or <b>PBR maps only</b>.</li>
+      <li><b>UV channel 2</b> adds non-overlapping lightmap UVs to FBX, GLB and glTF.</li>
+    </ul>
+    <p>Each target gets its own folder with textures named the way that tool expects, the right normal-map convention (DirectX for Unreal, OpenGL elsewhere), and an <code>IMPORT.txt</code> with the import steps.</p>
+
+    <h2 id="inputs">Scans, splats and AI models</h2>
+    <ul>
+      <li><b>3D scans:</b> textured PLY files from Artec Studio are read with their textures. OBJ, FBX and GLB scans work as usual.</li>
+      <li><b>Gaussian splats</b> (<code>.ply</code> from 3DGS trainers, <code>.splat</code>): turned into a solid surface with colours first. Pick the detail level and which way is up under <b>Splats</b> in Settings.</li>
+      <li><b>CAD:</b> STEP (<code>.step</code>, <code>.stp</code>) and IGES (<code>.iges</code>, <code>.igs</code>) open directly. Surfaces are turned into an even mesh with their colours, stood upright and converted from millimetres to metres, then always rebuilt as clean quads. From SOLIDWORKS, CATIA, Creo, NX, Inventor, Fusion or Revit, export STEP first.</li>
+      <li><b>Other mesh formats:</b> 3MF, COLLADA (<code>.dae</code>), OFF, VTK, VRML (<code>.wrl</code>, with textures) and AMF are read with their colours.</li>
+      <li><b>AI generators:</b> TRELLIS can hand models over automatically. Hunyuan3D and other Gradio apps can get a "Send to Quadsmith" button; see <a href="#plugins">Plugins</a>.</li>
+    </ul>
+
+    <h2 id="print">3D printing</h2>
+    <p>The <b>3D Print</b> panel (<kbd>Ctrl</kbd>+<kbd>P</kbd>) prepares a model for filament printers (PLA, PETG, ABS). Choose the printed size, your printer's build volume, the pin size and the clearance, then press <b>Split for printing</b>.</p>
+    <ul>
+      <li>The model becomes one watertight solid (hollow shells are sealed, loose crumbs dropped) and is scaled to the printed size.</li>
+      <li>Parts too big for the bed are cut where the cut crosses the fewest pieces and the thickest material.</li>
+      <li>Cut faces get holes for separate round pins, placed so each joint only fits one way. Spare pins are included.</li>
+      <li>Print the <b>fit test</b> bar first to find the clearance that suits your printer (0.2&nbsp;mm suits most).</li>
+    </ul>
+    <p>You get one STL per part, the pins, the fit test, assembly instructions and a preview image with part numbers. Resin printing (hollowing, drain holes) is not covered.</p>
+
+    <h2 id="plugins">Plugins and automation</h2>
+    <p>Plugins are in the <code>integrations</code> folder of the installation, and each has an install guide:</p>
+    <ul>
+      <li><b>Blender, Maya, Unity, Unreal Engine:</b> send the selected model to Quadsmith 3D and get the result back in your scene.</li>
+      <li><b>ComfyUI:</b> nodes that pass generated meshes on for optimization.</li>
+      <li><b>Gradio button:</b> add a "Send to Quadsmith" button to Hunyuan3D, TRELLIS and other Gradio apps.</li>
+      <li><b>Background API:</b> switch it on in the app, and other programs on your computer can queue models while you keep working.</li>
+      <li><b>AI assistants (MCP):</b> assistants such as Claude Desktop can run optimizations for you through the built-in MCP server.</li>
+    </ul>
+
+    <h2 id="cli">Command line</h2>
+    <p>If you selected the command-line tool during setup, you can process files and whole folders from a terminal or a build script:</p>
+    <p><code>quadsmith-cli model.fbx --faces 5000 --texture-size 2048</code><br>
+       <code>quadsmith-cli "D:\models" -o "D:\models\optimized" --preset prop</code></p>
+    <p>Useful options: <code>--preset</code>, <code>--faces</code>, <code>--lods</code>, <code>--sharp</code>, <code>--symmetry</code>, <code>--delight</code>, <code>--collision</code>, <code>--export-target</code>, <code>--uv2</code>, <code>--embed-textures</code>. Run <code>quadsmith-cli --help</code> for the full list.</p>
+
+    <h2 id="shortcuts">Keyboard shortcuts</h2>
+    <table>
+      <tr><th>Keys</th><th>Action</th></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>O</kbd> / <kbd>S</kbd></td><td>New, open, save project (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>: save as)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Add model files (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>: a folder)</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>Remove the selected model (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Delete</kbd>: clear the list)</td></tr>
+      <tr><td><kbd>F5</kbd> / <kbd>Shift</kbd>+<kbd>F5</kbd></td><td>Optimize / cancel</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Save export</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>3D print panel</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Find break point</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Show or hide the log</td></tr>
+      <tr><td><kbd>W</kbd> / <kbd>C</kbd> / <kbd>P</kbd> / <kbd>U</kbd></td><td>Wireframe / compare versions / paint density / UV layout</td></tr>
+      <tr><td><kbd>1</kbd>&ndash;<kbd>9</kbd></td><td>View modes: detailed, colour, clay, quality, normal map, AO map, silhouette, deviation, collision</td></tr>
+      <tr><td><kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>7</kbd></td><td>Camera: front, back, left, right, top, bottom, 3/4 view</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Viewports: side by side / result only / original only</td></tr>
+      <tr><td><kbd>Home</kbd></td><td>Reset the view</td></tr>
+      <tr><td><kbd>F11</kbd></td><td>Wide viewport (hide panels)</td></tr>
+      <tr><td><kbd>F1</kbd></td><td>Show all shortcuts</td></tr>
+    </table>
+
+    <h2 id="licence">Subscription and licence</h2>
+    <p>Choose a plan in the <a href="index.html#pricing">pricing section</a> and start the 7-day free trial. Your licence key arrives by email straight away. In the app, click the licence badge in the top-right corner, paste the key and press <b>Activate</b>. Every plan gives unlimited use of every feature while it is active.</p>
+    <ul>
+      <li>A key works on up to 2 computers. To move it, choose <b>Deactivate on this computer</b> in the licence dialog, then activate on the new one.</li>
+      <li>The app checks the subscription online about once a day. Without internet it keeps working for 3 days after the last successful check.</li>
+      <li>To cancel or change your plan, use the link in your receipt email. The app keeps working until the end of the period you paid for.</li>
+    </ul>
+
+    <h2 id="limits">Good to know</h2>
+    <ul>
+      <li>Edge flow follows the shape, not how a character will bend. Characters that deform may need loops adjusted by hand around joints and the face.</li>
+      <li>Detail smaller than one face (grass blades, thin spikes) is kept in the textures and normal map, not in the geometry.</li>
+      <li>Skeletons, skin weights and animation are not carried over. There is no USD export yet.</li>
+      <li>Very large models take longer. Above 250,000 triangles the input is reduced first, which does not affect the texture bake.</li>
+    </ul>
+  </article>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/mark.svg" alt="" width="40" height="40">
+      <div>
+        <strong>Quadsmith 3D</strong>
+        <p>Clean, game-ready quad meshes from dense AI models and 3D scans. Runs on your own PC.</p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+        <a href="changelog.html">What's new</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="guide.html">User guide</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/issues">Report a problem</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="terms.html">Terms &amp; licence</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="refund.html">Refund policy</a>
+        <a href="licenses.html">Open-source credits</a>
+      </div>
+      <div>
+        <h4>XR Toolsmith</h4>
+        <a href="https://xrtoolsmith.pages.dev/">All apps</a>
+        <a href="https://xrtoolsmith.pages.dev/#about">About the maker</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; 2026 Gowtham Baskaran. All rights reserved. Part of <a href="https://xrtoolsmith.pages.dev/">XR Toolsmith</a>.</span>
+    <span>Payments are processed by Dodo Payments, our merchant of record.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

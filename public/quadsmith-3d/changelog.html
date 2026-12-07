@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new | Quadsmith 3D</title>
+<meta name="description" content="Release notes for every version of Quadsmith 3D.">
+<link rel="canonical" href="https://xrtoolsmith.pages.dev/quadsmith-3d/changelog.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12151B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What's new | Quadsmith 3D">
+<meta property="og:description" content="Release notes for every version of Quadsmith 3D.">
+<meta property="og:url" content="https://xrtoolsmith.pages.dev/quadsmith-3d/changelog.html">
+<meta property="og:image" content="https://xrtoolsmith.pages.dev/quadsmith-3d/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="Quadsmith 3D home">
+      <img src="assets/mark.svg" alt="" width="34" height="34">
+      <span>Quadsmith <b>3D</b></span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav">
+      <a href="index.html#features">Features</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="guide.html">User guide</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="btn small" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="doc-hero">
+  <div class="wrap">
+    <h1>What's new</h1>
+    <p>Release notes for every version. Download the latest from the <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">download page</a>.</p>
+  </div>
+</div>
+<div class="wrap doc narrow">
+  <article class="prose">
+    <h2 id="v1-0-0">Version 1.0.0 <span class="updated">&middot; 2026-11-27</span></h2>
+    <p>The first public release.</p>
+    <h3>Mesh</h3>
+    <ul>
+      <li>Automatic quad retopology with shape checks from 24 directions and automatic fallback between methods.</li>
+      <li>Cleaner edge flow on scans and sculpts: clean single-skin surfaces are remeshed directly (about 80% fewer poles than the voxel-shell route).</li>
+      <li>Mirrored topology for symmetric models, a hard-surface mode, paint density, fewer faces on flat areas, lowpoly projection and camera-based face culling.</li>
+      <li>Levels of detail and convex collision meshes (single hull or up to 64 parts).</li>
+    </ul>
+    <h3>Textures</h3>
+    <ul>
+      <li>Bakes base colour, normal, roughness, metallic, emissive, ambient occlusion and height, with supersampling.</li>
+      <li>De-lighting removes lighting painted into AI textures and scans.</li>
+      <li>Quad-aware UV unwrapping and non-overlapping lightmap UVs (UV channel 2).</li>
+    </ul>
+    <h3>Input and export</h3>
+    <ul>
+      <li>Reads FBX, GLB, glTF, OBJ, PLY and STL, Artec textured scans and 3D Gaussian splats.</li>
+      <li>Writes GLB, glTF, binary FBX, OBJ and STL, with export packs for Unity, Unreal, Godot, Roblox, Blender, Maya, 3ds Max, Substance 3D Painter, RizomUV and more.</li>
+      <li>3D print preparation: watertight solid, splitting into pinned parts, fit test.</li>
+    </ul>
+    <h3>Workflow</h3>
+    <ul>
+      <li>Dockable workspace with five themes, a hierarchy with versions and cameras, UV layout view and keyboard shortcuts.</li>
+      <li>Plugins for Blender, Maya, Unity and Unreal, ComfyUI nodes, a Gradio "send" button for AI generators, TRELLIS hand-off, a background API, an MCP server for AI assistants and a command-line tool.</li>
+    </ul>
+  </article>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/mark.svg" alt="" width="40" height="40">
+      <div>
+        <strong>Quadsmith 3D</strong>
+        <p>Clean, game-ready quad meshes from dense AI models and 3D scans. Runs on your own PC.</p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+        <a href="changelog.html">What's new</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="guide.html">User guide</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/issues">Report a problem</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="terms.html">Terms &amp; licence</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="refund.html">Refund policy</a>
+        <a href="licenses.html">Open-source credits</a>
+      </div>
+      <div>
+        <h4>XR Toolsmith</h4>
+        <a href="https://xrtoolsmith.pages.dev/">All apps</a>
+        <a href="https://xrtoolsmith.pages.dev/#about">About the maker</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; 2026 Gowtham Baskaran. All rights reserved. Part of <a href="https://xrtoolsmith.pages.dev/">XR Toolsmith</a>.</span>
+    <span>Payments are processed by Dodo Payments, our merchant of record.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

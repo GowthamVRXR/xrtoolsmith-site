@@ -1,0 +1,47 @@
+{
+ "scan": {
+  "triangles": 500000
+ },
+ "q2k": {
+  "faces": 1833,
+  "quads": 1831,
+  "deviation_pct": 0.11,
+  "quality_score": 92.6,
+  "seconds": {
+   "load": 1.85,
+   "retopology": 8.33,
+   "unwrap": 0.16,
+   "bake": 5.51,
+   "export": 0.24,
+   "total": 17.03
+  }
+ },
+ "q5k": {
+  "faces": 4683,
+  "quads": 4675,
+  "deviation_pct": 0.0352,
+  "quality_score": 93.7,
+  "seconds": {
+   "load": 1.79,
+   "retopology": 9.24,
+   "unwrap": 0.2,
+   "bake": 5.85,
+   "export": 0.27,
+   "total": 18.25
+  }
+ },
+ "q15k": {
+  "faces": 14576,
+  "quads": 14566,
+  "deviation_pct": 0.0139,
+  "quality_score": 95.2,
+  "seconds": {
+   "load": 1.83,
+   "retopology": 16.92,
+   "unwrap": 0.37,
+   "bake": 4.92,
+   "export": 0.36,
+   "total": 25.31
+  }
+ }
+}

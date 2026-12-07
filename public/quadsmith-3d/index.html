@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadsmith 3D: turn AI-generated and scanned 3D models into game-ready assets</title>
+<meta name="description" content="Quadsmith 3D turns dense AI-generated models and 3D scans into clean quad meshes with baked PBR textures, LODs and collision, ready for Unity, Unreal and Blender. Unlimited optimizations on every plan.">
+<link rel="canonical" href="https://xrtoolsmith.pages.dev/quadsmith-3d/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12151B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quadsmith 3D: turn AI-generated and scanned 3D models into game-ready assets">
+<meta property="og:description" content="Quadsmith 3D turns dense AI-generated models and 3D scans into clean quad meshes with baked PBR textures, LODs and collision, ready for Unity, Unreal and Blender. Unlimited optimizations on every plan.">
+<meta property="og:url" content="https://xrtoolsmith.pages.dev/quadsmith-3d/">
+<meta property="og:image" content="https://xrtoolsmith.pages.dev/quadsmith-3d/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="Quadsmith 3D home">
+      <img src="assets/mark.svg" alt="" width="34" height="34">
+      <span>Quadsmith <b>3D</b></span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav">
+      <a href="index.html#features" aria-current="page">Features</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="guide.html">User guide</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="btn small" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">For game developers, studios and 3D teams</span>
+      <h1>Ship AI and scanned 3D models <em>in minutes</em>, not days.</h1>
+      <p class="lead">Generators and scanners give you millions of messy triangles. Quadsmith 3D rebuilds them as clean quad meshes with every texture baked on, plus LODs, collision and the right files for your engine. One click, on your own PC.</p>
+      <div class="btns">
+        <a class="btn" href="#pricing">Start 7-day free trial</a>
+        <a class="btn ghost" href="#showcase">See what it does</a>
+        
+      </div>
+      <p class="note">Unlimited optimizations on every plan, from USD 11.62/month. Cancel any time.</p>
+    </div>
+    <div>
+      <div class="compare" aria-label="Before and after comparison">
+        <img src="assets/img/chair-original.webp" alt="Scanned chair with its original texture, 500,000 triangles" width="1400" height="1100">
+        <img class="after" src="assets/img/chair-topology.webp" alt="The same chair rebuilt as 14,576 clean quads" width="1400" height="1100">
+        <div class="handle"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+        <span class="tag l">Scan: 500,000 triangles</span>
+        <span class="tag r">Quadsmith: 14,576 quads</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="works">
+      <span>Exports ready for</span>
+      <b>Unity</b><b>Unreal Engine</b><b>Godot</b><b>Roblox</b><b>Blender</b><b>Maya</b><b>3ds Max</b><b>Substance 3D</b>
+    </div>
+    <div class="stats">
+      <div><b>97%</b><span>fewer polygons on this 500k-triangle scan</span></div>
+      <div><b>99.9%</b><span>quads, with edge loops that follow the shape</span></div>
+      <div><b>0.014%</b><span>average distance from the original surface</span></div>
+      <div><b>42 s</b><span>from raw file to finished asset</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head center">
+      <h2>Generated is not the same as game-ready</h2>
+      <p>AI generators and photogrammetry are great at shape and colour. The meshes they produce still break real-time pipelines.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card pain"><h3>Millions of triangles</h3><p>Far too heavy for games, XR and the web. Decimation shrinks them but leaves a mess you cannot UV, rig or edit.</p></div>
+      <div class="card pain"><h3>Topology nobody can work with</h3><p>Hidden inner layers, loose pieces, holes and random triangles. Manual retopology takes an artist hours for each model.</p></div>
+      <div class="card pain"><h3>Textures that fight your lighting</h3><p>Shadows and highlights painted into the colour, broken UVs and no proper PBR maps, so the asset never looks right in-engine.</p></div>
+    </div>
+    <p class="center big">Quadsmith 3D fixes all three, automatically, and checks its own work.</p>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="wrap">
+    <div class="feature">
+      <div><img class="shot" src="assets/img/chair-topology.webp" alt="Even quad layout following the seat, armrests and legs" width="1400" height="1100" loading="lazy"></div>
+      <div>
+        <span class="kicker">Retopology</span>
+        <h2>Clean quads, the way an expert would lay them out</h2>
+        <p class="lead">Even quads with edge loops that run around the seat, along the armrests and down the legs, ready to UV, edit, sculpt or subdivide.</p>
+        <ul class="ticks">
+          <li><b>Picks the right method for each model</b>, from clean scans to messy AI output with hidden inner layers.</li>
+          <li><b>Checks the shape from 24 directions</b> and tries again if thin parts would break or holes would close up.</li>
+          <li><b>Mirrored topology</b> for symmetric models, a <b>hard-surface mode</b> for crisp edges, and <b>paint density</b> to put faces where they matter.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div><img class="shot" src="assets/img/chair-textured.webp" alt="The optimized chair with its texture baked back on" width="1400" height="1100" loading="lazy"></div>
+      <div>
+        <span class="kicker">Textures</span>
+        <h2>Every detail baked back on, lighting taken out</h2>
+        <p class="lead">The original's detail moves into a full PBR texture set, so 15,000 faces look like 500,000.</p>
+        <ul class="ticks">
+          <li><b>Base colour, normal, roughness, metallic, AO, emissive and height</b>, with supersampling for crisp edges.</li>
+          <li><b>De-lighting</b> removes shadows and highlights painted into AI textures and scans.</li>
+          <li><b>ORM and Unity mask maps</b>, quad-aware UVs and non-overlapping <b>lightmap UVs</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <div class="code">
+          <div class="code-bar"><i></i><i></i><i></i><span>my_asset / export</span></div>
+<pre>unity_hdrp/
+  chair.fbx
+  chair_basecolor.png
+  chair_normal.png
+  chair_mask.png      <em># R metal, G AO, B detail, A smooth</em>
+  chair_collision.fbx <em># UCX_ colliders</em>
+  IMPORT.txt
+unreal/
+  chair.fbx           <em># DirectX normals, LOD group</em>
+  ...</pre>
+        </div>
+      </div>
+      <div>
+        <span class="kicker">Export</span>
+        <h2>Drops straight into your engine</h2>
+        <p class="lead">Pick your tools once. Quadsmith 3D writes each one a folder with the formats, texture packing and naming it expects.</p>
+        <ul class="ticks">
+          <li><b>GLB, glTF, FBX, OBJ, STL, 3MF and COLLADA</b>, with textures separate or embedded.</li>
+          <li><b>LODs</b> in one file and <b>convex collision</b> that Unity and Unreal import as colliders.</li>
+          <li>Packs for <b>Unity, Unreal, Godot, Roblox, Blender, Maya, 3ds Max, Substance 3D Painter, RizomUV</b> and more.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head center">
+      <h2>Built for teams that ship 3D</h2>
+      <p>Whether you need one hero prop or a thousand catalogue items, the same pipeline scales with you.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg></div><h3>Indie game developers</h3><p>Turn AI-generated props and characters into assets that run well, without paying for hours of retopology.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div><h3>Game and XR studios</h3><p>Batch whole folders overnight with consistent budgets, naming and export packs for your engine.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>AI 3D pipelines</h3><p>Connect TRELLIS, Hunyuan3D, ComfyUI or your own generator, and get production-ready output automatically.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 12h8"/></svg></div><h3>3D scanning and e-commerce</h3><p>Light, good-looking product models from photogrammetry, Artec scans and Gaussian splats, for web viewers and AR.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></div><h3>Archviz and digital twins</h3><p>Fewer faces on flat walls and floors, camera-based culling of hidden faces, and lightmap UVs for baked lighting.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l-2 7H8z"/><path d="M8 10v8a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-8"/></svg></div><h3>3D printing</h3><p>Seal any model into a watertight solid and split large prints into parts that pin together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Pipeline</span>
+      <h2>Fits into the tools you already use</h2>
+      <p class="lead">Use the app on its own, or let your pipeline call it.</p>
+      <ul class="ticks">
+        <li><b>Plugins</b> for Blender, Maya, Unity and Unreal Engine: send a model and get the result back in your scene.</li>
+        <li><b>AI generators:</b> a "Send to Quadsmith" button for Gradio apps such as Hunyuan3D and TRELLIS, plus ComfyUI nodes.</li>
+        <li><b>Command line and batch</b> for folders, build servers and nightly jobs.</li>
+        <li><b>AI assistants</b> can run jobs through the built-in MCP server.</li>
+        <li><b>Private by design:</b> everything runs locally, and your models are never uploaded.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="code">
+        <div class="code-bar"><i></i><i></i><i></i><span>terminal</span></div>
+<pre><b>&gt;</b> quadsmith-cli "D:\scans" --faces 15000 --lods 3 ^
+      --collision parts --export-target unreal
+
+  California office chair.ply
+  clean single-skin surface: remeshing it directly
+  quadriflow: 14,576 faces (14,566 quads), deviation 0.014%
+  <span class="ok">Done in 42.0s: 500,000 triangles -&gt; 14,576 faces</span></pre>
+      </div>
+      <h3 style="margin-top:26px">Reads</h3>
+      <div class="chips"><span>FBX</span><span>GLB</span><span>glTF</span><span>OBJ</span><span>PLY</span><span>STL</span><span>3MF</span><span>STEP</span><span>IGES</span><span>COLLADA</span><span>VRML</span><span>OFF</span><span>VTK</span><span>AMF</span><span>Gaussian splats</span><span>Artec scans</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head center">
+      <h2>Hours of cleanup, done in under a minute</h2>
+      <p>What one asset typically takes by hand, and with Quadsmith 3D.</p>
+    </div>
+    <div class="vs">
+      <table>
+        <tr><th>Task</th><th>By hand</th><th>Quadsmith 3D</th></tr>
+        <tr><td>Retopology to clean quads</td><td>2&ndash;6 hours</td><td rowspan="5" class="hl">Under a minute, in one click</td></tr>
+        <tr><td>UV unwrapping and packing</td><td>30&ndash;60 min</td></tr>
+        <tr><td>Baking normal, AO and PBR maps</td><td>30&ndash;60 min</td></tr>
+        <tr><td>LODs and collision meshes</td><td>30&ndash;90 min</td></tr>
+        <tr><td>Export setup for each engine</td><td>15&ndash;30 min</td></tr>
+      </table>
+      <p class="note">Hand-work times are typical estimates for a mid-detail prop. Your results will vary with the model and the artist.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head center">
+      <h2>One product, every feature, unlimited use</h2>
+      <p>All plans include unlimited optimizations and every feature. Longer plans simply cost less per month. Start with a 7-day free trial.</p>
+    </div>
+    <div class="plans">
+      <div class="card plan">
+        <h3>Monthly</h3>
+        <div class="amt"><span class="cur">USD</span>19<small>/month</small></div>
+        <div class="per">billed monthly</div>
+        <span class="save muted">Cancel any time</span>
+        <a class="btn ghost" href="https://checkout.dodopayments.com/buy/pdt_0NtELBvGUKBTw1Yz2U17g">Start 7-day free trial</a>
+      </div>
+      <div class="card plan">
+        <h3>3 months</h3>
+        <div class="amt"><span class="cur">USD</span>16.33<small>/month</small></div>
+        <div class="per">USD 49 billed every 3 months</div>
+        <span class="save">Save 14%</span>
+        <a class="btn ghost" href="https://checkout.dodopayments.com/buy/pdt_0NtEoXfuZlSMW857ZpmVM">Start 7-day free trial</a>
+      </div>
+      <div class="card plan">
+        <h3>6 months</h3>
+        <div class="amt"><span class="cur">USD</span>14.83<small>/month</small></div>
+        <div class="per">USD 89 billed every 6 months</div>
+        <span class="save">Save 22%</span>
+        <a class="btn ghost" href="https://checkout.dodopayments.com/buy/pdt_0NtEwUjPwOiITf2rsamZH">Start 7-day free trial</a>
+      </div>
+      <div class="card plan main">
+        <span class="badge">Best value</span><h3>1 year</h3>
+        <div class="amt"><span class="cur">USD</span>13.25<small>/month</small></div>
+        <div class="per">USD 159 billed every 1 year</div>
+        <span class="save">Save 30%</span>
+        <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NtEsoIyFfGl7YhhcgSr3">Start 7-day free trial</a>
+      </div>
+      <div class="card plan">
+        <h3>2 years</h3>
+        <div class="amt"><span class="cur">USD</span>11.62<small>/month</small></div>
+        <div class="per">USD 279 billed every 2 years</div>
+        <span class="save">Save 39%</span>
+        <a class="btn ghost" href="https://checkout.dodopayments.com/buy/pdt_0NtEv6j6ogoNj1CUfMkao">Start 7-day free trial</a>
+      </div>
+    </div>
+    <div class="included">
+      <h3>Every plan includes</h3>
+      <ul class="ticks cols">
+        <li><b>Unlimited optimizations</b> while your plan is active</li>
+        <li>Every feature, plugin and the command line</li>
+        <li>Use on up to 2 computers, move it any time</li>
+        <li>Commercial use of everything you make</li>
+        <li>All updates while subscribed</li>
+        <li>Email support</li>
+        <li>7-day free trial, cancel before it ends and pay nothing</li>
+        <li>14-day money-back guarantee on your first payment</li>
+      </ul>
+    </div>
+    <div class="team card">
+      <div><h3>Buying for a studio or team?</h3><p>Volume pricing for 5 or more seats, invoicing and priority support.</p></div>
+      <a class="btn ghost" href="mailto:Gowthambaskaranxr@gmail.com?subject=Quadsmith%203D%20team%20licence">Contact us</a>
+    </div>
+    <p class="note center">Prices in USD, before any sales tax or VAT added at checkout. Plans renew automatically at the end of each period until you cancel. Checkout and billing are handled by Dodo Payments, our merchant of record. Your licence key arrives by email straight away.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head center"><h2>Questions</h2></div>
+    <div class="faq">
+      <details><summary>How does the free trial work?</summary><div>Choose a plan and start the 7-day trial at checkout. A card is needed, but nothing is charged until the trial ends, and you can cancel before then from the link in your email. Your licence key arrives straight away, with every feature unlocked.</div></details>
+      <details><summary>Is it really unlimited?</summary><div>Yes. There are no credits or per-model fees. While your plan is active you can optimize as many models as your computer can handle, including batch jobs.</div></details>
+      <details><summary>Are my models uploaded anywhere?</summary><div>No. All processing happens on your computer. The app only sends your licence key and computer name to check the subscription. See the <a href="privacy.html">privacy policy</a>.</div></details>
+      <details><summary>What happens when my plan ends or I cancel?</summary><div>The app keeps working until the end of the period you paid for. After that it asks for an active subscription. Everything you exported stays yours, and you can keep using it commercially.</div></details>
+      <details><summary>Can I switch plans?</summary><div>Yes. Cancel the current plan and start the new one when the current period ends, or contact us and we will help you switch straight away.</div></details>
+      <details><summary>Do I need Blender or a powerful graphics card?</summary><div>No. Quadsmith 3D is a standalone Windows app, and processing runs on the CPU. See the <a href="support.html#requirements">system requirements</a>.</div></details>
+      <details><summary>Does it keep rigs and animation?</summary><div>Not yet. Skeletons, skin weights and animation are not carried over, and characters that deform may need loops adjusted around joints and the face.</div></details>
+    </div>
+    <p class="center" style="margin-top:20px"><a href="support.html">More answers on the support page &rarr;</a></p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="founder card">
+      <div class="avatar" aria-hidden="true">GB</div>
+      <div>
+        <span class="kicker">Built by a 3D specialist</span>
+        <h2>Made by someone who has done this cleanup by hand</h2>
+        <p class="lead">Quadsmith 3D is built by <b>Gowtham Baskaran</b>, Senior 3D Research and Development with 8 years of experience in 3D production. It automates the retopology, UV and baking work that eats days of every 3D project, to the standard a professional would hand over.</p>
+        <p class="note">Questions, feedback or a model that does not come out right? Write to <a href="mailto:Gowthambaskaranxr@gmail.com">Gowthambaskaranxr@gmail.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap cta-in">
+    <img src="assets/mark.svg" alt="" width="72" height="72">
+    <h2>Your next 100 assets, game-ready by tonight.</h2>
+    <p class="lead">Try every feature free for 7 days.</p>
+    <div class="btns"><a class="btn" href="#pricing">Start free trial</a><a class="btn ghost" href="guide.html">Read the guide</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/mark.svg" alt="" width="40" height="40">
+      <div>
+        <strong>Quadsmith 3D</strong>
+        <p>Clean, game-ready quad meshes from dense AI models and 3D scans. Runs on your own PC.</p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+        <a href="changelog.html">What's new</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="guide.html">User guide</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/issues">Report a problem</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="terms.html">Terms &amp; licence</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="refund.html">Refund policy</a>
+        <a href="licenses.html">Open-source credits</a>
+      </div>
+      <div>
+        <h4>XR Toolsmith</h4>
+        <a href="https://xrtoolsmith.pages.dev/">All apps</a>
+        <a href="https://xrtoolsmith.pages.dev/#about">About the maker</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; 2026 Gowtham Baskaran. All rights reserved. Part of <a href="https://xrtoolsmith.pages.dev/">XR Toolsmith</a>.</span>
+    <span>Payments are processed by Dodo Payments, our merchant of record.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

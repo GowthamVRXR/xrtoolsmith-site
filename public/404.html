@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | XR Toolsmith</title>
+<meta name="description" content="XR Toolsmith makes desktop apps that take the busywork out of 3D and XR: Quadsmith 3D, CastXR Viewer and more.">
+<link rel="canonical" href="https://xrtoolsmith.pages.dev/404.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XR Toolsmith">
+<meta property="og:title" content="Page not found | XR Toolsmith">
+<meta property="og:description" content="XR Toolsmith makes desktop apps that take the busywork out of 3D and XR: Quadsmith 3D, CastXR Viewer and more.">
+<meta property="og:url" content="https://xrtoolsmith.pages.dev/404.html">
+<meta property="og:image" content="https://xrtoolsmith.pages.dev/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1016">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="XR Toolsmith home">
+      <img src="/assets/mark.svg" alt="" width="34" height="34">
+      <span>XR <b>Toolsmith</b></span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav">
+      <a href="/#apps">Apps</a>
+      <a href="/#why">Why XR Toolsmith</a>
+      <a href="/#about">About</a>
+      <a class="btn small" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">404</span>
+    <h1>This page isn't here.</h1>
+    <p class="lead">It may have moved when the apps got a new home. Start from the app list instead.</p>
+    <div class="btns" style="margin-top:24px">
+      <a class="btn" href="/#apps">See all apps</a>
+      <a class="btn ghost" href="/quadsmith-3d/">Quadsmith 3D</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="/assets/mark.svg" alt="" width="40" height="40">
+      <div>
+        <strong>XR Toolsmith</strong>
+        <p>Desktop tools for 3D and XR creators. Made by Gowtham Baskaran in Chennai, India.</p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Apps</h4>
+        <a href="/quadsmith-3d/">Quadsmith 3D</a>
+        <a href="/castxr-viewer/">CastXR Viewer</a>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <a href="/#why">Why XR Toolsmith</a>
+        <a href="/#about">About the maker</a>
+        <a href="/#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/GowthamVRXR">GitHub</a>
+        <a href="https://www.linkedin.com/in/gowtham-baskaran-a8b97a172">LinkedIn</a>
+        <a href="mailto:Gowthambaskaranxr@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; 2026 Gowtham Baskaran. All rights reserved.</span>
+    <span>App payments are processed by Dodo Payments, our merchant of record.</span>
+  </div>
+</footer>
+<script>
+  (function () {
+    var b = document.querySelector('.menu'), n = document.getElementById('nav');
+    if (!b || !n) return;
+    b.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    n.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
+    });
+  })();
+</script>
+</body>
+</html>

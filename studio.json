@@ -1,0 +1,16 @@
+{
+  "_comment": "Studio details used by every page. Values in [square brackets] are placeholders: build.py lists them so nothing unfinished is published by accident.",
+  "name": "XR Toolsmith",
+  "site_url": "https://xrtoolsmith.pages.dev",
+  "tagline": "Desktop tools for 3D and XR creators",
+  "description": "XR Toolsmith makes desktop apps that take the busywork out of 3D and XR: Quadsmith 3D, CastXR Viewer and more.",
+  "maker": "Gowtham Baskaran",
+  "maker_role": "Senior XR R&D Engineer",
+  "maker_years": "8",
+  "maker_location": "Chennai, India",
+  "email": "Gowthambaskaranxr@gmail.com",
+  "github_url": "https://github.com/GowthamVRXR",
+  "linkedin_url": "https://www.linkedin.com/in/gowtham-baskaran-a8b97a172",
+  "unity_sdk_url": "https://assetstore.unity.com/packages/tools/video/castxr-sdk-396388",
+  "portfolio_url": ""
+}

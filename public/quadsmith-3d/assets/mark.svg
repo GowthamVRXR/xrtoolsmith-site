@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFC56B"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#6E7F99"/><stop offset="1" stop-color="#46536A"/></linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#343D4D"/><stop offset="1" stop-color="#252C38"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D222B"/><stop offset="1" stop-color="#12151B"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.32" r="0.5"><stop offset="0" stop-color="#FF8A2A" stop-opacity="0.28"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g stroke-linejoin="round">
+    <polygon points="34.88,83.20 128.00,136.96 128.00,244.48 34.88,190.72" fill="url(#left)"/>
+    <polygon points="128.00,136.96 221.12,83.20 221.12,190.72 128.00,244.48" fill="url(#right)"/>
+    <polygon points="128.00,29.44 221.12,83.20 128.00,136.96 34.88,83.20" fill="url(#top)"/>
+    <line x1="34.88" y1="119.04" x2="128.00" y2="172.80" stroke="#C9D3E3" stroke-width="2.53" stroke-linecap="round" stroke-opacity="0.35"/>
+    <line x1="34.88" y1="154.88" x2="128.00" y2="208.64" stroke="#C9D3E3" stroke-width="2.53" stroke-linecap="round" stroke-opacity="0.35"/>
+    <line x1="128.00" y1="172.80" x2="221.12" y2="119.04" stroke="#9AA6B8" stroke-width="2.53" stroke-linecap="round" stroke-opacity="0.25"/>
+    <line x1="128.00" y1="208.64" x2="221.12" y2="154.88" stroke="#9AA6B8" stroke-width="2.53" stroke-linecap="round" stroke-opacity="0.25"/>
+    <line x1="104.72" y1="42.88" x2="197.84" y2="96.64" stroke="#7A3200" stroke-width="2.82" stroke-linecap="round" stroke-opacity="0.45"/>
+    <line x1="151.28" y1="42.88" x2="58.16" y2="96.64" stroke="#7A3200" stroke-width="2.82" stroke-linecap="round" stroke-opacity="0.45"/>
+    <line x1="81.44" y1="56.32" x2="174.56" y2="110.08" stroke="#7A3200" stroke-width="2.82" stroke-linecap="round" stroke-opacity="0.45"/>
+    <line x1="174.56" y1="56.32" x2="81.44" y2="110.08" stroke="#7A3200" stroke-width="2.82" stroke-linecap="round" stroke-opacity="0.45"/>
+    <line x1="58.16" y1="69.76" x2="151.28" y2="123.52" stroke="#7A3200" stroke-width="2.82" stroke-linecap="round" stroke-opacity="0.45"/>
+    <line x1="197.84" y1="69.76" x2="104.72" y2="123.52" stroke="#7A3200" stroke-width="2.82" stroke-linecap="round" stroke-opacity="0.45"/>
+    <polygon points="128.00,29.44 221.12,83.20 221.12,190.72 128.00,244.48 34.88,190.72 34.88,83.20" fill="none" stroke="#0B0D11" stroke-opacity="0.55" stroke-width="4.10"/>
+    <polyline points="34.88,83.20 128.00,136.96 221.12,83.20" fill="none" stroke="#FFE2B0" stroke-opacity="0.85" stroke-width="3.28" stroke-linecap="round"/>
+    <line x1="128.00" y1="136.96" x2="128.00" y2="244.48" stroke="#0B0D11" stroke-opacity="0.35" stroke-width="2.87"/>
+  </g>
+</svg>

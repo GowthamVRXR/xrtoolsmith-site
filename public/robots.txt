@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xrtoolsmith.pages.dev/sitemap.xml

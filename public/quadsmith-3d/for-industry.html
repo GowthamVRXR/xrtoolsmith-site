@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadsmith 3D for industry, manufacturing and AEC</title>
+<meta name="description" content="Turn industrial 3D scans, CAD exports and building models into light, accurate meshes for digital twins, training, configurators and documentation.">
+<link rel="canonical" href="https://xrtoolsmith.pages.dev/quadsmith-3d/for-industry.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12151B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quadsmith 3D for industry, manufacturing and AEC">
+<meta property="og:description" content="Turn industrial 3D scans, CAD exports and building models into light, accurate meshes for digital twins, training, configurators and documentation.">
+<meta property="og:url" content="https://xrtoolsmith.pages.dev/quadsmith-3d/for-industry.html">
+<meta property="og:image" content="https://xrtoolsmith.pages.dev/quadsmith-3d/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="theme-industry">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="Quadsmith 3D home">
+      <img src="assets/mark.svg" alt="" width="34" height="34">
+      <span>Quadsmith <b>3D</b></span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav">
+      <a href="index.html#features">Features</a>
+      <a href="showcase.html" aria-current="page">Showcase</a>
+      <a href="guide.html">User guide</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="btn small" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<link rel="stylesheet" href="assets/showcase.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<section class="sc-hero">
+  <div class="wrap">
+    <span class="sc-tag">Industry and engineering</span>
+    <h1>Scans and CAD, <em>light enough</em> to use anywhere.</h1>
+    <p class="lead">A scanned engine block can be millions of triangles. Quadsmith 3D reduces it for digital twins, training simulators, product configurators and documentation, and tells you exactly how far the result is from the original.</p>
+    <div class="btns"><a class="btn" href="index.html#pricing">Start 7-day free trial</a><a class="btn ghost" href="#models">Explore the models</a></div>
+    <nav class="ind-nav" aria-label="Industries"><a href="for-games.html">Games</a><a href="for-industry.html" aria-current="page">Industry</a><a href="for-xr.html">XR & AR</a><a href="for-vfx.html">VFX & Film</a><a href="for-render.html">Render & Archviz</a></nav>
+  </div>
+</section>
+
+<section id="models" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sc" data-showcase="engine,warehouse,chair">
+      <div class="sc-tabs" role="group" aria-label="Models"></div>
+      <div class="sc-main">
+        <div class="stage is-split">
+          <canvas aria-label="Interactive 3D comparison. Drag to rotate, drag the handle to compare."></canvas>
+          <div class="split-labels"><span>Original</span><span>Quadsmith 3D</span></div>
+          <div class="split-handle" tabindex="0" role="slider" aria-label="Compare original and result" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"></div>
+          <div class="loading" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="sc-bar">
+          <div class="sc-modes" role="group" aria-label="View">
+            <button data-v="split" aria-pressed="true">Compare</button>
+            <button data-v="before" aria-pressed="false">Original</button>
+            <button data-v="final" aria-pressed="false">Result</button>
+            <button data-v="clay" aria-pressed="false">Topology</button>
+          </div>
+          <label class="sc-edges"><input type="checkbox" checked> Quad edges</label>
+        </div>
+        <dl class="sc-stats">
+          <div><dt>Original</dt><dd class="st-src">-</dd></div>
+          <div><dt>Result faces</dt><dd class="st-faces accent">-</dd></div>
+          <div><dt>Quads</dt><dd class="st-quads">-</dd></div>
+          <div><dt>Avg. deviation</dt><dd class="st-dev">-</dd></div>
+          <div><dt>Time</dt><dd class="st-time">-</dd></div>
+        </dl>
+        <p class="sc-note">Real results, untouched: each model was optimized once with the face count shown, and its textures were reduced to 1024 pixels for this page. The original is shown reduced for the web, with its colours. Deviation is the average distance from the original surface as a percentage of the model's size.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head"><h2>Why industry teams use it</h2></div>
+    <div class="why"><div class="card"><h3>Measured accuracy</h3><p>Every result reports its deviation from the scan as a percentage of the model's size, plus a heat map in the app.</p></div><div class="card"><h3>Hollow buildings handled</h3><p>Generated buildings without floors or inner walls are sealed automatically, so the result is an even quad grid over what you can actually see.</p></div><div class="card"><h3>Runs offline, stays private</h3><p>Confidential parts and client buildings never leave the workstation. No uploads, no cloud account.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:900px">
+    <div class="head"><h2>Recommended settings</h2><p>A good starting point. Every option can be changed per model.</p></div>
+    <table class="recipe"><tr><th>Input</th><td>Scans as PLY, OBJ or FBX; CAD as <b>STEP</b> or <b>IGES</b> straight from SOLIDWORKS, CATIA, Creo, NX or Inventor</td></tr><tr><th>Engine</th><td><b>Auto</b> for scans and buildings; <b>Adaptive</b> for very light background buildings</td></tr><tr><th>Faces</th><td>10k-30k for digital twins, 3k-8k for web configurators</td></tr><tr><th>Extras</th><td>Lightmap UVs for baked lighting, camera culling to drop faces nobody sees</td></tr><tr><th>Export</th><td>FBX or glTF for Unity / Unreal, GLB for web viewers, STL or 3MF for printing</td></tr></table>
+  </div>
+</section>
+
+<section class="sc-cta alt">
+  <div class="wrap">
+    <h2>Try it on your own models.</h2>
+    <p class="lead" style="margin:0 auto 6px">Every feature, unlimited optimizations, free for 7 days.</p>
+    <div class="btns"><a class="btn" href="index.html#pricing">See plans</a><a class="btn ghost" href="showcase.html">All industries</a></div>
+  </div>
+</section>
+<script type="module" src="assets/showcase3d.js"></script>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/mark.svg" alt="" width="40" height="40">
+      <div>
+        <strong>Quadsmith 3D</strong>
+        <p>Clean, game-ready quad meshes from dense AI models and 3D scans. Runs on your own PC.</p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
+        <a href="changelog.html">What's new</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="guide.html">User guide</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="https://github.com/GowthamVRXR/Quadsmith-3D/issues">Report a problem</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="terms.html">Terms &amp; licence</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="refund.html">Refund policy</a>
+        <a href="licenses.html">Open-source credits</a>
+      </div>
+      <div>
+        <h4>XR Toolsmith</h4>
+        <a href="https://xrtoolsmith.pages.dev/">All apps</a>
+        <a href="https://xrtoolsmith.pages.dev/#about">About the maker</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; 2026 Gowtham Baskaran. All rights reserved. Part of <a href="https://xrtoolsmith.pages.dev/">XR Toolsmith</a>.</span>
+    <span>Payments are processed by Dodo Payments, our merchant of record.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
