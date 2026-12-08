@@ -15,6 +15,19 @@ function load(file) {
     cache[file] = loader.loadAsync(BASE + file).then((g) => {
       const out = {};
       g.scene.traverse((o) => { if (o.isMesh) out.surface = o; if (o.isLineSegments) out.edges = o; });
+      const s = out.surface;
+      if (s && !s.geometry.attributes.normal) {
+        // a generator's original model, stored compact (16-bit positions in a scaled node, no
+        // normals): bring the positions back to model units, then compute smooth normals
+        s.updateWorldMatrix(true, false);
+        const p = s.geometry.attributes.position, f = new Float32Array(p.count * 3);
+        for (let i = 0; i < p.count; i++) { f[3 * i] = p.getX(i); f[3 * i + 1] = p.getY(i); f[3 * i + 2] = p.getZ(i); }
+        s.geometry.setAttribute("position", new THREE.BufferAttribute(f, 3));
+        s.geometry.applyMatrix4(s.matrixWorld);
+        s.geometry.computeVertexNormals();
+        s.geometry.computeBoundingBox();
+        s.geometry.computeBoundingSphere();
+      }
       return out;
     });
   }
@@ -142,8 +155,11 @@ class Showcase {
     const clay = new THREE.MeshStandardMaterial({ color: new THREE.Color(css("--sc-clay") || "#b8bdc6"), roughness: 0.55 });
     const beforeMesh = () => {
       const g = new THREE.Group();
-      g.add(new THREE.Mesh(this.before.surface.geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 })));
-      g.add(new THREE.Mesh(this.before.surface.geometry, new THREE.MeshBasicMaterial({ color: 0x0b0d10, wireframe: true, transparent: true, opacity: 0.16 })));
+      // AI models: the generator's own mesh and texture; scans: colours per vertex
+      const own = this.before.surface.material && this.before.surface.material.map;
+      const mat = own ? this.before.surface.material : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
+      g.add(new THREE.Mesh(this.before.surface.geometry, mat));
+      g.add(new THREE.Mesh(this.before.surface.geometry, new THREE.MeshBasicMaterial({ color: 0x0b0d10, wireframe: true, transparent: true, opacity: own ? 0.1 : 0.16 })));
       return g;
     };
     const afterMesh = (look) => {
