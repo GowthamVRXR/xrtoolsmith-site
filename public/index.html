@@ -17,187 +17,334 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<script>document.documentElement.className += " js";</script>
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/home/style.css?v=5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "XR Toolsmith", "url": "https://xrtoolsmith.pages.dev/", "logo": "https://xrtoolsmith.pages.dev/assets/apple-touch-icon.png", "founder": {"@type": "Person", "name": "Gowtham Baskaran"}, "email": "Gowthambaskaranxr@gmail.com"}</script>
+<script>
+  /* Decide before first paint whether the intro plays, so the page never flashes. Once per visit;
+     ?intro=1 replays it. It plays even with reduced motion (the owner's choice). If the intro never
+     starts, a fail-safe shows the page after 4 s. */
+  (function () {
+    var q = new URLSearchParams(location.search), d = document.documentElement;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem("xrts-intro-seen") === "1"; } catch (e) {}
+    if (q.has("intro")) seen = false;
+    if (reduce) d.className += " rm";
+    if (!seen && window.WebGL2RenderingContext) {
+      d.className += " intro";
+      setTimeout(function () { if (!window.__introRunning) d.classList.remove("intro"); }, 4000);
+    }
+  })();
+</script>
 <style>html.intro body > :not(.ci) { visibility: hidden; }</style>
-<script>(function () { var d = document.documentElement, q = /[?&]intro=1/.test(location.search), s = null; try { s = sessionStorage.getItem("xrts-intro-seen"); } catch (e) {} if (window.WebGL2RenderingContext && (q || !s)) { d.classList.add("intro"); setTimeout(function () { if (!window.__introRunning) d.classList.remove("intro"); }, 4000); } })();</script>
-<script src="assets/intro.js?v=4" defer></script>
-<script src="assets/intro-entry.js?v=4" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ STUDIO HOME ============ -->
+<a class="skiplink" href="#main">Skip to content</a>
 <header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="" aria-label="XR Toolsmith home">
-      <img src="assets/mark.svg" alt="" width="34" height="34">
-      <span>XR <b>Toolsmith</b></span>
-    </a>
-    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="nav">
-      <a href="#apps">Apps</a>
-      <a href="#why">How I build them</a>
-      <a href="#about">About</a>
-      <a class="btn small" href="#contact">Contact</a>
-    </nav>
-  </div>
+  <a class="brand" href="./" aria-label="XR Toolsmith home">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 107,33 107,87 60,114 13,87 13,33"/><path d="M60 60L13 33M60 60L107 33M60 60V114"/></svg>
+    <span>XR TOOLSMITH</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#apps">Apps</a>
+    <a href="#origin">Origin</a>
+    <a href="#about">About</a>
+    <a href="#downloads">Downloads</a>
+    <a href="#contact">Contact</a>
+    <button type="button" class="replay">Replay intro</button>
+  </nav>
 </header>
-<main id="main">
-<section class="hero">
-  <canvas class="terrain" data-horizon="0.08" data-amp="0.9" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="meta-line">Independent software for 3D and XR &middot; Chennai, India</span>
-      <h1>I make the tools I wished I had in 3D and XR production.</h1>
-      <div class="hero-strip"><a href="quadsmith-3d/"><img src="assets/apps/quadsmith-3d.webp" alt="" width="1400" height="1100"><span>Quadsmith 3D</span></a><a href="castxr-viewer/"><img src="assets/apps/castxr-viewer.webp" alt="" width="1584" height="993"><span>CastXR Viewer</span></a></div>
-      <p class="lead">XR Toolsmith is my one-person studio: focused desktop apps that take the slow, repetitive work out of 3D and XR production. Every app runs on your own machine and has a free way to try it.</p>
-      <div class="btns">
-        <a class="btn" href="#apps">See the apps <span class="arr" aria-hidden="true">&rarr;</span></a>
-        <button class="btn ghost" type="button" data-video="assets/media/quadsmith-3d-trailer.mp4" data-poster="assets/media/quadsmith-3d-trailer.jpg" data-title="Quadsmith 3D"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch Quadsmith 3D (43 s)</button>
-      </div>
-      <div class="stats">
-        <div><strong>2</strong>apps on the Microsoft Store</div>
-        <div><strong>8 years</strong>in XR production</div>
-        <div><strong>0 uploads</strong>your files stay on your PC</div>
-      </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <a class="tile t1" href="quadsmith-3d/" tabindex="-1"><img src="assets/apps/quadsmith-3d.webp" alt="" width="1400" height="1100"><span class="label">Quadsmith 3D</span></a>
-      <a class="tile t2" href="castxr-viewer/" tabindex="-1"><img src="assets/apps/castxr-viewer.webp" alt="" width="1584" height="993"><span class="label">CastXR Viewer</span></a>
-    </div>
-  </div>
-</section>
 
-<section class="section alt" id="apps">
-  <div class="wrap">
-    <div class="section-head rise">
-      <h2>The apps</h2>
-      <p class="lead">Each one does a single job, and each has a free way in. Prices and trials are on every card.</p>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shafts" aria-hidden="true"></div>
+    <div class="embers" aria-hidden="true"></div>
+    <p class="eyebrow">An independent studio · Desktop tools for 3D and XR</p>
+    <h1 id="hero-title" class="metal">XR TOOLSMITH</h1>
+    <p class="tagline">Tools that build XR worlds</p>
+    <p class="lede">A one-person studio making desktop apps that take the busywork out of 3D and XR, so you spend your time building worlds instead of fixing them.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#apps">Meet the apps</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
     </div>
-    <div class="apps rise">
-      <article class="app" style="--app: #ff7a1a">
-        <span class="status available">Available</span>
-        <div class="app-media"><a href="quadsmith-3d/" tabindex="-1" aria-hidden="true"><img src="assets/apps/quadsmith-3d.webp" alt="A scanned chair rebuilt as clean quads" width="1400" height="1100" loading="lazy"></a><button class="play" type="button" data-video="assets/media/quadsmith-3d-trailer.mp4" data-poster="assets/media/quadsmith-3d-trailer.jpg" data-title="Quadsmith 3D"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch it work <span>43 s</span></button></div>
-        <div class="app-body">
-          <div class="app-title"><img src="assets/apps/quadsmith-3d-icon.png" alt="" width="52" height="52"><div><h3><a href="quadsmith-3d/">Quadsmith 3D</a></h3><span class="cat">3D optimisation</span></div></div>
-          <p class="tag">Turn AI-generated and scanned 3D models into clean, game-ready quad meshes.</p><p>Rebuilds millions of messy triangles as clean quads, bakes every texture back on, and exports LODs, collision and engine-ready files in one click.</p><div class="chips"><span class="chip">Retopology</span><span class="chip">Texture baking</span><span class="chip">LODs and collision</span><span class="chip">Blender, Unity, Unreal</span></div>
-          <div class="app-foot"><div class="meta">Windows 10 and 11 · 7-day free trial, then from USD 11.62/month</div><div class="btns"><a class="btn" href="quadsmith-3d/">Explore Quadsmith 3D</a><a class="btn ghost" href="quadsmith-3d/#pricing">Pricing</a></div></div>
-        </div>
-      </article>
-      <article class="app" style="--app: #6d6af7">
-        <span class="status available">Available</span>
-        <div class="app-media"><a href="castxr-viewer/" tabindex="-1" aria-hidden="true"><img src="assets/apps/castxr-viewer.webp" alt="CastXR Viewer showing three Meta Quest headsets live on one Windows PC" width="1584" height="993" loading="lazy"></a></div>
-        <div class="app-body">
-          <div class="app-title"><img src="assets/apps/castxr-viewer-icon.png" alt="" width="52" height="52"><div><h3><a href="castxr-viewer/">CastXR Viewer</a></h3><span class="cat">XR casting</span></div></div>
-          <p class="tag">See inside your VR app, live on a PC: every Meta Quest headset in the room on one screen.</p><p>Drop the free Unity SDK into your VR app and each headset streams to Windows in under 100 ms, peer to peer. No capture cards, no cables, no code to write.</p><div class="chips"><span class="chip">Meta Quest 2, 3, 3S, Pro</span><span class="chip">Under 100 ms</span><span class="chip">Free Unity SDK</span><span class="chip">Session recording</span></div>
-          <div class="app-foot"><div class="meta">Windows 10 and 11 · Free for one headset; Pro from USD 150/year</div><div class="btns"><a class="btn" href="castxr-viewer/">Explore CastXR Viewer</a><a class="btn ghost" href="castxr-viewer/#pricing">Pricing</a></div></div>
-        </div>
-      </article>
-    </div>
-    <div class="idea rise">
-      <span class="plus" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" stroke-dasharray="2 2.4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>
-      <p><strong>What should I build next?</strong> If a 3D or XR chore eats hours of your week, tell me about it. That's how both of these apps started.</p>
-      <a class="btn ghost small" href="#contact">Suggest a tool</a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="why">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs></svg>
-  <div class="wrap">
-    <div class="section-head rise">
-      <h2>How I build them</h2>
-      <p class="lead">Three rules every app follows, because they're the rules I wanted from the tools I used at work.</p>
-    </div>
-    <div class="ways rise">
-      <div class="way">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <path class="ln" d="M6 46 L32 60 L58 46 L32 32 Z"/>
-          <g class="float"><path class="hi" d="M32 8 L46 16 L46 32 L32 40 L18 32 L18 16 Z M18 16 L32 24 L46 16 M32 24 L32 40"/><circle class="dot" cx="32" cy="8" r="2"/></g>
-        </svg>
-        <h3>Your files stay with you</h3>
-        <p>Models, scenes and headset streams are processed on your PC. Nothing you open is uploaded, there are no cloud credits to buy, and the apps work offline.</p>
-      </div>
-      <div class="way">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <path class="ln" d="M14 18 L32 32 M50 18 L32 32 M32 32 L32 54"/>
-          <g class="float"><path class="hi" d="M32 24 L39 28 L39 36 L32 40 L25 36 L25 28 Z"/></g>
-          <rect class="ln" x="6" y="10" width="14" height="14" rx="2"/><rect class="ln" x="44" y="10" width="14" height="14" rx="2"/><rect class="ln" x="25" y="50" width="14" height="10" rx="2"/>
-          <circle class="dot" cx="32" cy="32" r="2"/>
-        </svg>
-        <h3>They plug into what you use</h3>
-        <p>Add-ons for Blender, Maya, Unity and Unreal, plus a command line for batch jobs. You keep your pipeline; the tool slots into it.</p>
-      </div>
-      <div class="way">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <path class="ln" d="M8 52 H56"/>
-          <g class="float"><path class="hi" d="M14 20 L36 20 L52 36 L36 52 L14 52 Z"/><circle class="dot" cx="22" cy="28" r="2.4"/></g>
-          <path class="ln" d="M28 36 H42 M28 43 H38"/>
-        </svg>
-        <h3>Prices you can read in one go</h3>
-        <p>A free way to try every app, then monthly, yearly or, for some apps, lifetime plans. Checkout is handled by Dodo Payments, and you can cancel any time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="about" style="padding-top:0">
-  <div class="banner">
-    <canvas class="terrain" data-horizon="0.42" data-amp="1.1" data-cube="0.2,0.36,0.17" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="banner-text">
-        <span class="kicker">XR &middot; 3D &middot; AI</span>
-        <h2><span>I build the tools</span><span class="spectrum">that build XR worlds.</span></h2>
-        <p class="roles">Senior XR R&amp;D Engineer &middot; 3D Technical Artist &middot; Non-coder AI developer</p>
-        <div class="chips">
-          <span class="chip">Unity</span><span class="chip">Maya</span><span class="chip">Blender</span><span class="chip">AI + MCP for 3D</span><span class="chip">VR training &amp; simulation</span><span class="chip">Creator of CastXR</span>
+  <section id="studio" class="statement" aria-labelledby="statement-title">
+    <div class="st-grid">
+      <div class="st-copy">
+        <p class="st-meta">Independent software for 3D and XR · Chennai, India</p>
+        <h2 id="statement-title">I make the tools I wished I had in 3D and XR production.</h2>
+        <p class="st-lead">XR Toolsmith is my one-person studio: focused desktop apps that take the slow, repetitive work out of 3D and XR production. Every app runs on your own machine and has a free way to try it.</p>
+        <div class="st-stats">
+          <div><strong>2</strong>apps on the Microsoft Store</div>
+          <div><strong>8 years</strong>in XR production</div>
+          <div><strong>0 uploads</strong>your files stay on your PC</div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="wrap about">
-    <div class="card-me frame">
-      <div class="avatar" aria-hidden="true">GB</div>
-      <div class="name">Gowtham Baskaran</div>
-      <div class="muted">Senior XR R&D Engineer<br>3D technical artist</div>
-      <div class="where">Chennai, India</div>
-      <div class="btns">
-        <a class="btn small ghost" href="https://github.com/GowthamVRXR">GitHub</a>
-        <a class="btn small ghost" href="https://www.linkedin.com/in/gowtham-baskaran-a8b97a172">LinkedIn</a>
+  </section>
+
+  <section id="apps" class="roster" aria-labelledby="roster-title">
+    <header class="sec-head">
+      <p class="eyebrow">Featuring</p>
+      <h2 id="roster-title">Two tools. One mission.</h2>
+    </header>
+
+    <article class="app" style="--acc:#ff7a1a; --acc-soft:#ffb27a" aria-labelledby="q-name">
+      <figure class="app-art"><img src="assets/apps/quadsmith-3d.webp" alt="A scanned chair rebuilt as clean quads" loading="lazy"></figure>
+      <div class="app-body">
+        <p class="app-kicker"><img src="assets/apps/quadsmith-3d-icon.png" alt="" width="36" height="36"> 3D optimisation</p>
+        <h3 id="q-name">Quadsmith 3D</h3>
+        <p class="power"><span>Power</span> Turns AI-generated and scanned 3D models into clean, game-ready quad meshes.</p>
+        <p>Rebuilds millions of messy triangles as clean quads, bakes every texture back on, and exports LODs, collision and engine-ready files in one click.</p>
+        <dl class="stats">
+          <div><dt>Export</dt><dd>1 click</dd></div>
+          <div><dt>Engines</dt><dd>3</dd><small>Blender · Unity · Unreal</small></div>
+          <div><dt>Free trial</dt><dd>7 days</dd></div>
+        </dl>
+        <p class="meta">Windows 10 and 11 · then from USD 11.62/month</p>
+        <div class="app-btns">
+          <a class="btn btn-app" href="quadsmith-3d/">Explore Quadsmith 3D <span aria-hidden="true">→</span></a>
+          <button class="btn btn-ghost btn-watch" type="button" data-video="assets/media/quadsmith-3d-trailer.mp4" data-poster="assets/media/quadsmith-3d-trailer.jpg" data-title="Quadsmith 3D"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch (43 s)</button>
+        </div>
       </div>
+    </article>
+
+    <article class="app" style="--acc:#6d6af7; --acc-soft:#a3a1ff" aria-labelledby="c-name">
+      <figure class="app-art"><img src="assets/apps/castxr-viewer.webp" alt="CastXR Viewer showing three Meta Quest headsets live on one Windows PC" loading="lazy"></figure>
+      <div class="app-body">
+        <p class="app-kicker"><img src="assets/apps/castxr-viewer-icon.png" alt="" width="36" height="36"> XR casting</p>
+        <h3 id="c-name">CastXR Viewer</h3>
+        <p class="power"><span>Power</span> Sees inside your VR app, live on a PC: every Meta Quest headset in the room on one screen.</p>
+        <p>Drop the free Unity SDK into your VR app and each headset streams to Windows peer to peer. No capture cards, no cables, no code to write.</p>
+        <dl class="stats">
+          <div><dt>Latency</dt><dd>&lt;100 ms</dd></div>
+          <div><dt>Headsets</dt><dd>4</dd><small>Quest 2 · 3 · 3S · Pro</small></div>
+          <div><dt>Cables</dt><dd>0</dd></div>
+        </dl>
+        <p class="meta">Windows 10 and 11 · free for one headset, Pro from USD 150/year</p>
+        <a class="btn btn-app" href="castxr-viewer/">Explore CastXR Viewer <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </section>
+
+  <section id="origin" class="origin" aria-labelledby="origin-title">
+    <header class="sec-head">
+      <p class="eyebrow">Origin story</p>
+      <h2 id="origin-title">Every studio starts somewhere.</h2>
+    </header>
+    <ol class="acts">
+      <li class="act-row on" tabindex="0">
+        <img src="assets/home/act-1.webp" alt="CastXR Viewer showing a headset's XR safety-training scene live on a PC" loading="lazy">
+        <span class="act-num" aria-hidden="true">I</span>
+        <span class="act-vert" aria-hidden="true">Act I · Chennai, India</span>
+        <div class="act-cap">
+          <p class="act">Act I · Chennai, India</p>
+          <h3>Eight years inside the headset.</h3>
+          <p>An XR R&amp;D engineer spends <strong>8 years</strong> shipping 3D and XR work, and keeps hitting the same chores.</p>
+          <p class="credit">CastXR Viewer: a headset's view, live on a PC</p>
+        </div>
+      </li>
+      <li class="act-row" tabindex="0">
+        <img src="assets/home/act-2.webp" alt="Quadsmith 3D quality check comparing a model with a colour heatmap" loading="lazy">
+        <span class="act-num" aria-hidden="true">II</span>
+        <span class="act-vert" aria-hidden="true">Act II · The problem</span>
+        <div class="act-cap">
+          <p class="act">Act II · The problem</p>
+          <h3>Models that fight back.</h3>
+          <p>Scans that won't render. Headsets nobody else can see into. Hours lost before the real work begins.</p>
+          <p class="credit">Quadsmith 3D quality check: a heatmap of where a mesh drifts from its source</p>
+        </div>
+      </li>
+      <li class="act-row" tabindex="0">
+        <img src="assets/home/act-3.webp" alt="The Quadsmith 3D cube glowing above a quad-grid forge floor, with sparks rising around it" loading="lazy">
+        <span class="act-num" aria-hidden="true">III</span>
+        <span class="act-vert" aria-hidden="true">Act III · The forge</span>
+        <div class="act-cap">
+          <p class="act">Act III · The forge</p>
+          <h3>Build the tools instead.</h3>
+          <p>One person, one mission: build the desktop tools every XR team wishes it already had.</p>
+          <p class="credit">Studio key art: the Quadsmith 3D cube, forged on its own quad grid</p>
+        </div>
+      </li>
+    </ol>
+    <div class="maker">
+      <p class="eyebrow">Written, designed and built by</p>
+      <p class="who">Gowtham Baskaran</p>
+      <p>Senior XR R&amp;D Engineer · 8 years in 3D and XR · Chennai, India</p>
     </div>
-    <div>
-      <h3 class="hello">Hi, I'm Gowtham.</h3>
-      <p class="lead">I've spent 8 years making 3D for VR at an enterprise XR company. I started as a 3D designer, ran the 3D team, and now work as a Senior XR R&amp;D Engineer.</p>
-      <p class="muted">Most of that time went into VR training and simulation: more than ten projects that I took from the first client call through to sign-off, including work for defence. I don't write code by hand. I design the tool, have AI write it, then test it until it holds up in production. XR Toolsmith is where those tools leave the office and become apps anyone can buy.</p>
-      <ul class="highlights">
-        <li><strong>8 yrs</strong>in 3D and XR production</li>
-        <li><strong>10+</strong>VR training and simulation projects led</li>
-        <li><strong>30&ndash;40%</strong>less 3D effort with tools I built for my team</li>
-        <li><strong>2</strong>apps shipped on my own</li>
+  </section>
+
+  <section id="downloads" class="downloads" aria-labelledby="dl-title">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z M3.5 7 12 11.5 20.5 7 M12 11.5v10"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/><circle cx="12" cy="12" r="6.4"/></symbol>
+      <symbol id="i-nodes" viewBox="0 0 24 24"><rect x="2.5" y="4" width="7" height="6" rx="1.5"/><rect x="14.5" y="14" width="7" height="6" rx="1.5"/><path d="M9.5 7h3.5a2 2 0 0 1 2 2v5"/><circle cx="5" cy="17" r="2.2"/><path d="M7.2 17h7.3"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z"/><path d="M19 3v4M17 5h4"/></symbol>
+      <symbol id="i-app" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M2.5 8h19M8 21.5h8M12 18v3.5"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v5a2.5 2.5 0 0 1-2.5 2.5h-3l-2-2.5h-3l-2 2.5h-3A2.5 2.5 0 0 1 3 14.5z"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    </svg>
+
+    <header class="sec-head">
+      <p class="eyebrow">Plugins &amp; downloads</p>
+      <h2 id="dl-title">Arm your pipeline.</h2>
+      <p class="sec-lede">Plug Quadsmith 3D into the apps you already use, and get both halves of CastXR running. Every file is free to download.</p>
+    </header>
+
+    <div class="dl-group" style="--acc:#ff7a1a; --acc-soft:#ffb27a">
+      <div class="dl-group-head">
+        <h3>Quadsmith 3D plugins</h3>
+        <p>Version 1.0.0. Each plugin sends models to the Quadsmith 3D app on the same PC, so install the app first and open it once.</p>
+      </div>
+      <ul class="dl-grid">
+        <li class="dl-card">
+          <svg class="dl-icon" aria-hidden="true"><use href="#i-cube"/></svg>
+          <h4>Blender</h4>
+          <p class="dl-req">Blender 4.2 or newer · <span>.zip</span></p>
+          <p class="dl-note">Edit &gt; Preferences &gt; Add-ons &gt; Install from Disk, then pick the zip. Don't unzip it.</p>
+          <a class="dl-btn" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/download/v1.0.0/MeshOptimizer-Blender-1.0.0.zip"><svg aria-hidden="true"><use href="#i-down"/></svg> Download for Blender</a>
+        </li>
+        <li class="dl-card">
+          <svg class="dl-icon" aria-hidden="true"><use href="#i-cube"/></svg>
+          <h4>Maya</h4>
+          <p class="dl-req">Maya 2022 or newer · <span>.zip</span></p>
+          <p class="dl-note">Unzip, then drag <code>install_mesh_optimizer.mel</code> into the Maya viewport to add a shelf button.</p>
+          <a class="dl-btn" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/download/v1.0.0/MeshOptimizer-Maya-1.0.0.zip"><svg aria-hidden="true"><use href="#i-down"/></svg> Download for Maya</a>
+        </li>
+        <li class="dl-card">
+          <svg class="dl-icon" aria-hidden="true"><use href="#i-gear"/></svg>
+          <h4>Unity</h4>
+          <p class="dl-req">Unity 2021.3 or newer · <span>.tgz</span></p>
+          <p class="dl-note">Window &gt; Package Manager &gt; + &gt; Add package from tarball, then pick the file.</p>
+          <a class="dl-btn" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/download/v1.0.0/MeshOptimizer-Unity-1.0.0.tgz"><svg aria-hidden="true"><use href="#i-down"/></svg> Download for Unity</a>
+        </li>
+        <li class="dl-card">
+          <svg class="dl-icon" aria-hidden="true"><use href="#i-gear"/></svg>
+          <h4>Unreal Engine</h4>
+          <p class="dl-req">Unreal Engine 5 · <span>.zip</span></p>
+          <p class="dl-note">Copy the plugin folder into <code>&lt;Project&gt;/Plugins</code> and restart the editor.</p>
+          <a class="dl-btn" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/download/v1.0.0/MeshOptimizer-Unreal-1.0.0.zip"><svg aria-hidden="true"><use href="#i-down"/></svg> Download for Unreal</a>
+        </li>
+        <li class="dl-card">
+          <svg class="dl-icon" aria-hidden="true"><use href="#i-nodes"/></svg>
+          <h4>ComfyUI</h4>
+          <p class="dl-req">ComfyUI nodes · <span>.zip</span></p>
+          <p class="dl-note">Copy the folder into <code>ComfyUI/custom_nodes</code>, restart, and add "Send to Quadsmith 3D" after your model-saving node.</p>
+          <a class="dl-btn" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/download/v1.0.0/MeshOptimizer-ComfyUI-1.0.0.zip"><svg aria-hidden="true"><use href="#i-down"/></svg> Download for ComfyUI</a>
+        </li>
+        <li class="dl-card">
+          <svg class="dl-icon" aria-hidden="true"><use href="#i-spark"/></svg>
+          <h4>AI generators</h4>
+          <p class="dl-req">Gradio apps such as Hunyuan3D or TRELLIS · <span>.zip</span></p>
+          <p class="dl-note">Copy the two scripts next to the app's script and add two lines to get a "Send to Quadsmith 3D" button.</p>
+          <a class="dl-btn" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/download/v1.0.0/MeshOptimizer-Generators-1.0.0.zip"><svg aria-hidden="true"><use href="#i-down"/></svg> Download for generators</a>
+        </li>
       </ul>
-      <div class="btns" style="margin-top:28px"><a class="btn ghost" href="about/">Career and skills <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+      <div class="dl-app">
+        <svg class="dl-icon" aria-hidden="true"><use href="#i-app"/></svg>
+        <div>
+          <h4>Quadsmith 3D app</h4>
+          <p class="dl-req">Windows 10 and 11, 64-bit · <span>.exe</span> · 7-day free trial</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/download/v1.0.0/Quadsmith3D-Setup-1.0.0.exe">Download the installer</a>
+        <a class="dl-link" href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">All files on the release page</a>
+      </div>
     </div>
-  </div>
-</section>
 
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="contact rise">
-      <div>
-        <h2>Write to me</h2>
-        <p>A question about an app, a bug, or an idea for a tool: email is the quickest way to reach me, and I read everything myself.</p>
+    <div class="dl-group" style="--acc:#6d6af7; --acc-soft:#a3a1ff">
+      <div class="dl-group-head">
+        <h3>CastXR</h3>
+        <p>Two halves: the free SDK goes in your Unity VR app, and the Viewer runs on the Windows PC that watches the headsets.</p>
       </div>
-      <div class="btns">
-        <a class="btn" href="mailto:Gowthambaskaranxr@gmail.com">Email Gowtham <span class="arr" aria-hidden="true">&rarr;</span></a>
-        <a class="btn ghost" href="https://github.com/GowthamVRXR">GitHub</a>
+      <div class="dl-split">
+        <div class="dl-panel">
+          <svg class="dl-icon" aria-hidden="true"><use href="#i-headset"/></svg>
+          <h4>CastXR SDK <em>free</em></h4>
+          <p class="dl-req">Unity 6000.0 or newer · Unity package</p>
+          <p class="dl-note">Complete C# source, no activation and no runtime fee. Import it, run the two setup items from the Unity menu bar and build as usual.</p>
+          <a class="btn btn-primary" href="https://assetstore.unity.com/packages/tools/video/castxr-sdk-396388">Get it on the Unity Asset Store</a>
+          <p class="dl-alt">Prefer a direct file? <a href="https://github.com/GowthamVRXR/Questviewer/releases/latest/download/CastXRSDK.unitypackage">Download the .unitypackage</a>, with no Unity account needed.</p>
+        </div>
+        <div class="dl-panel">
+          <svg class="dl-icon" aria-hidden="true"><use href="#i-app"/></svg>
+          <h4>CastXR Viewer <em>free tier</em></h4>
+          <p class="dl-req">Windows 10 1809 or newer, 64-bit · Microsoft Store</p>
+          <p class="dl-note">Install, run and put a headset on. The Store build is signed by Microsoft and updates itself.</p>
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NKR9T8MK6R8">Get it from the Microsoft Store</a>
+          <p class="dl-alt">Store blocked on your machines? <a href="https://github.com/GowthamVRXR/Questviewer/releases/download/v3.1.0/CastXRViewer-v3.1.0-win-x64.zip">Download the portable build (v3.1.0, .zip)</a>. Unzip anywhere and keep the folder together.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section id="about" class="about-x" aria-labelledby="about-title">
+    <div class="ab-banner">
+      <canvas class="terrain" data-horizon="0.42" data-amp="1.1" data-cube="0.2,0.36,0.17" aria-hidden="true"></canvas>
+      <div class="ab-banner-text">
+        <p class="eyebrow">About the maker</p>
+        <h2 id="about-title"><span>I build the tools</span><span class="ab-spec">that build XR worlds.</span></h2>
+        <p class="ab-roles">Senior XR R&amp;D Engineer · 3D Technical Artist · Non-coder AI developer</p>
+        <div class="ab-chips"><span>Unity</span><span>Maya</span><span>Blender</span><span>AI + MCP for 3D</span><span>VR training &amp; simulation</span><span>Creator of CastXR</span></div>
+      </div>
+    </div>
+
+    <div class="ab-body">
+      <aside class="ab-card">
+        <div class="ab-avatar" aria-hidden="true">GB</div>
+        <p class="ab-name">Gowtham Baskaran</p>
+        <p class="ab-role">Senior XR R&amp;D Engineer<br>3D technical artist</p>
+        <p class="ab-where">Chennai, India</p>
+        <div class="ab-links">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/GowthamVRXR">GitHub</a>
+          <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/gowtham-baskaran-a8b97a172">LinkedIn</a>
+        </div>
+      </aside>
+
+      <div class="ab-main">
+        <h3 class="ab-hello">Hi, I'm Gowtham.</h3>
+        <p class="ab-lead">I've spent 8 years making 3D for VR at an enterprise XR company. I started as a 3D designer, ran the 3D team, and now work as a Senior XR R&amp;D Engineer.</p>
+        <p class="ab-muted">Most of that time went into VR training and simulation: more than ten projects that I took from the first client call through to sign-off, including work for defence. I don't write code by hand. I design the tool, have AI write it, then test it until it holds up in production. XR Toolsmith is where those tools leave the office and become apps anyone can buy.</p>
+        <ul class="ab-high">
+          <li><strong>8 yrs</strong>in 3D and XR production</li>
+          <li><strong>10+</strong>VR training and simulation projects led</li>
+          <li><strong>30–40%</strong>less 3D effort with tools I built for my team</li>
+          <li><strong>2</strong>apps shipped on my own</li>
+        </ul>
+
+        <h3 class="ab-sub">Career</h3>
+        <ol class="ab-time">
+          <li><span class="when">2026</span><strong>Independent: CastXR and Quadsmith 3D</strong>
+            <span>Designed and built both apps on my own with AI-assisted development. The CastXR Unity SDK is free on the <a href="https://assetstore.unity.com/packages/tools/video/castxr-sdk-396388">Unity Asset Store</a>; an Unreal Engine version is in progress.</span></li>
+          <li><span class="when">2024 – now</span><strong>Senior XR R&amp;D Engineer (3D)</strong>
+            <span>Built five Unity Editor and AI tools the 3D and development teams use every day: FBX-to-prefab conversion, procedural level generation, a shared asset library, AI image-to-3D, and storyboard-to-requirements. I lead the company's AI and automation work.</span></li>
+          <li><span class="when">2019 – 2024</span><strong>3D Design Team Lead, Senior XR Artist, Project Lead</strong>
+            <span>Led the 3D team on VR safety training and simulators for cranes, PPE, drones and road safety, and owned the Maya, Substance Painter and Unity pipeline: UVs, PBR, lightmaps, LODs and standalone Quest optimisation.</span></li>
+          <li><span class="when">2018</span><strong>3D Designer</strong>
+            <span>Modelling, texturing and level design for VR and AR projects.</span></li>
+        </ol>
+
+        <h3 class="ab-sub">Skills</h3>
+        <dl class="ab-skills">
+          <div><dt>3D and texturing</dt><dd>Maya, Blender, Substance Painter, UV1/UV2, LODs, PBR, Bakery lightmapping, KeyShot</dd></div>
+          <div><dt>Unity and XR</dt><dd>Unity Editor tools, Meta Quest, Vive Focus 3, real-time simulation, VFX, standalone XR optimisation</dd></div>
+          <div><dt>AI for 3D</dt><dd>Hunyuan3D, TRELLIS, AI mocap, AI-driven shaders and VFX, MCP and CLI control of Blender and Unity</dd></div>
+          <div><dt>CAD and pipeline</dt><dd>Pixyz Studio and Review, Navisworks, 3D-to-Unity pipeline design, technical documentation, team leadership</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="spot" aria-hidden="true"></div>
+    <p class="eyebrow">Send the signal</p>
+    <h2 id="contact-title">Got a mission for the toolsmith?</h2>
+    <p>Feedback, feature ideas, studio licences or a tool you wish existed: write in and you'll get a reply from the person who builds it.</p>
+    <a class="btn btn-primary btn-big" href="mailto:Gowthambaskaranxr@gmail.com">Email Gowtham</a>
+  </section>
+</main>
 
 <dialog class="player" id="player" aria-label="Video">
   <div class="player-in">
@@ -206,41 +353,16 @@
   </div>
 </dialog>
 
-</main>
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div class="foot-brand">
-      <img src="assets/mark.svg" alt="" width="40" height="40">
-      <div>
-        <strong>XR Toolsmith</strong>
-        <p>Desktop tools for 3D and XR creators. Made by Gowtham Baskaran in Chennai, India.</p>
-      </div>
-    </div>
-    <div class="foot-cols">
-      <div>
-        <h4>Apps</h4>
-        <a href="quadsmith-3d/">Quadsmith 3D</a>
-        <a href="castxr-viewer/">CastXR Viewer</a>
-      </div>
-      <div>
-        <h4>Studio</h4>
-        <a href="#why">How I build them</a>
-        <a href="#about">About the maker</a>
-        <a href="about/">Career and skills</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div>
-        <h4>Elsewhere</h4>
-        <a href="https://github.com/GowthamVRXR">GitHub</a>
-        <a href="https://www.linkedin.com/in/gowtham-baskaran-a8b97a172">LinkedIn</a>
-        <a href="mailto:Gowthambaskaranxr@gmail.com">Email</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap foot-base">
-    <span>&copy; 2026 Gowtham Baskaran. All rights reserved.</span>
-    <span>App payments are processed by Dodo Payments, our merchant of record.</span>
-  </div>
+  <p><a href="quadsmith-3d/">Quadsmith 3D</a> · <a href="castxr-viewer/">CastXR Viewer</a> · <a href="about/">Career and skills</a> · <a href="https://github.com/GowthamVRXR">GitHub</a> · <a href="mailto:Gowthambaskaranxr@gmail.com">Email</a></p>
+  <p>&copy; 2026 Gowtham Baskaran. All rights reserved. App payments are processed by Dodo Payments, our merchant of record.</p>
 </footer>
+
+<script src="assets/intro.js?v=5"></script>
+<script src="assets/home/entry.js?v=5"></script>
+<script src="assets/home/acts.js?v=5"></script>
+<script src="assets/home/live.js?v=5"></script>
+<script src="assets/home/stars.js?v=5"></script>
+<script src="assets/home/cosmic.js?v=5"></script>
 </body>
 </html>
