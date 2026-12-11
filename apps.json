@@ -7,7 +7,7 @@
       "status": "available",
       "accent": "#ff7a1a",
       "icon": {
-        "from": "../website/brand/icon-256.png"
+        "from": "../website_src/brand/icon-256.png"
       },
       "image": {
         "from": "../website/assets/img/chair-topology.webp"

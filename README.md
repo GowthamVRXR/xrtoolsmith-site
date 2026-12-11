@@ -22,7 +22,7 @@ on Cloudflare Pages at `https://xrtoolsmith.pages.dev`.
 Then commit and push. Cloudflare publishes the new version within a minute.
 
 - **Change an app's text, price note or buttons:** edit `apps.json`.
-- **Quadsmith 3D pages:** edit `../website/_src`, run `../website/build_site.py`, then `build.py` here.
+- **Quadsmith 3D pages:** edit `../website_src`, run `../website_src/build_site.py`, then `build.py` here.
 - **CastXR Viewer pages:** edit `F:\Claude Projects\Claude Meta Steaming System\Website`, then `build.py` here.
 - **Career, skills and the About banner:** `src/about.html` (the full page) and `src/banner.html` (shared by
   the home page and `/about/`).
@@ -44,7 +44,7 @@ Payments are not on this site: every Buy / Pricing button goes to the app's Dodo
    - Build output directory: **public**
 5. Project name: **xrtoolsmith**, which gives `https://xrtoolsmith.pages.dev`. If that name is
    taken, pick another and change `site_url` in `studio.json` and `studio_url` in
-   `../website/site.json` to match, then rebuild both.
+   `../website_src/site.json` to match, then rebuild both.
 6. **Save and Deploy.**
 
 ### Later: your own domain
