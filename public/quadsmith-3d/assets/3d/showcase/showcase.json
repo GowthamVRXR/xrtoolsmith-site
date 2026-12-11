@@ -264,5 +264,55 @@
    "total": 79.74
   },
   "seconds_total": 79.74
+ },
+ "tank2": {
+  "category": "games",
+  "title": "Twin-cannon tank",
+  "kind": "Vehicle, AI-generated (TRELLIS.2)",
+  "source_triangles": 490932,
+  "faces": 24072,
+  "quads": 23834,
+  "deviation_pct": 0.3559,
+  "seconds_total": 69.14
+ },
+ "drill": {
+  "category": "industry",
+  "title": "Power drill",
+  "kind": "Product model, AI-generated (TRELLIS.2)",
+  "source_triangles": 481157,
+  "faces": 39542,
+  "quads": 39378,
+  "deviation_pct": 0.1098,
+  "seconds_total": 67.28
+ },
+ "sofa2": {
+  "category": "xr",
+  "title": "Luxury leather sofa",
+  "kind": "Furniture for AR shopping, AI-generated (TRELLIS.2)",
+  "source_triangles": 492856,
+  "faces": 39694,
+  "quads": 39672,
+  "deviation_pct": 0.0314,
+  "seconds_total": 63.02
+ },
+ "robot": {
+  "category": "vfx",
+  "title": "Cinematic robot",
+  "kind": "Character, AI-generated (TRELLIS.2)",
+  "source_triangles": 486421,
+  "faces": 39643,
+  "quads": 39465,
+  "deviation_pct": 0.2273,
+  "seconds_total": 128.04
+ },
+ "sculpture": {
+  "category": "render",
+  "title": "Ancient sculpture",
+  "kind": "Stone sculpture, AI-generated (TRELLIS.2)",
+  "source_triangles": 479995,
+  "faces": 39765,
+  "quads": 39709,
+  "deviation_pct": 0.1565,
+  "seconds_total": 126.46
  }
 }

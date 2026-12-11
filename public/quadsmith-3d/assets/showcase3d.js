@@ -3,11 +3,12 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const BASE = "assets/3d/showcase/";
 const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);   // generators' originals are meshopt-compressed
 const cache = {};
 
 function load(file) {
@@ -159,7 +160,8 @@ class Showcase {
       const own = this.before.surface.material && this.before.surface.material.map;
       const mat = own ? this.before.surface.material : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
       g.add(new THREE.Mesh(this.before.surface.geometry, mat));
-      g.add(new THREE.Mesh(this.before.surface.geometry, new THREE.MeshBasicMaterial({ color: 0x0b0d10, wireframe: true, transparent: true, opacity: own ? 0.1 : 0.16 })));
+      // scans get a faint triangle wire; a generator's half-million triangles would only turn grey
+      if (!own) g.add(new THREE.Mesh(this.before.surface.geometry, new THREE.MeshBasicMaterial({ color: 0x0b0d10, wireframe: true, transparent: true, opacity: 0.16 })));
       return g;
     };
     const afterMesh = (look) => {

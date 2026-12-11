@@ -159,7 +159,22 @@ STUDIO_BAR = ('<div style="background:#080b1d;border-bottom:1px solid #232a52;fo
 # The home page is a page of its own (src/home.html, its files in src/assets/home/), not wrapped in
 # layout.html. It plays the cinematic intro (assets/intro.js) once per visit; see its head script.
 # Bump HOME_V when anything in assets/home/ or assets/intro.js changes: /assets/* is cached for 7 days.
-HOME_V = "5"
+HOME_V = "6"
+
+
+def add_fx(text, app):
+    """The home page's pointer star layer, wide layout and smooth scrolling on an app's own pages
+    (its "site" block: "fx": {"solid": extra content selectors, "css": extra rules for this app})."""
+    fx = app["site"]["fx"]
+    accent = app.get("accent", "#a78bfa").lstrip("#")
+    rgb = ",".join(str(int(accent[i:i + 2], 16)) for i in (0, 2, 4))
+    head = f'<link rel="stylesheet" href="../assets/app-fx.css?v={HOME_V}">'
+    if fx.get("css"):
+        head += f"\n<style>{fx['css']}</style>"
+    text = text.replace("</head>", head + "\n</head>", 1)
+    script = (f'<script src="../assets/home/stars.js?v={HOME_V}" data-accent="{rgb}"'
+              f' data-solid="{html.escape(fx.get("solid", ""))}"></script>')
+    return text.replace("</body>", script + "\n</body>", 1)
 
 
 def copy_site(app, studio):
@@ -186,6 +201,8 @@ def copy_site(app, studio):
                 if f.endswith(".html") and site.get("skin"):
                     css = open(os.path.join(SRC, site["skin"]), encoding="utf-8").read()
                     text = text.replace("</head>", f"<style>{css}</style>\n</head>", 1)
+                if f.endswith(".html") and site.get("fx"):
+                    text = add_fx(text, app)
                 open(out, "w", encoding="utf-8", newline="\n").write(text)
             else:
                 shutil.copy(f, out)
@@ -205,8 +222,8 @@ def place_media(app):
 
 
 def quadsmith_from_price(apps):
-    app = next(a for a in apps if a["slug"] == "quadsmith-3d")
-    cfg = json.load(open(os.path.join(HERE, app["site"]["dir"], "site.json"), encoding="utf-8"))
+    # the prices live with the website sources (website_src/site.json), not in the published site
+    cfg = json.load(open(os.path.join(HERE, os.pardir, "website_src", "site.json"), encoding="utf-8"))
     per_month = min(p["price"] / p["months"] for p in cfg["plans"])
     return f'{cfg["currency"]} {per_month:,.2f}'.replace(".00", "")
 

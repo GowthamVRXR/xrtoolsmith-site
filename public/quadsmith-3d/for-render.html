@@ -16,7 +16,9 @@
 <meta property="og:url" content="https://xrtoolsmith.pages.dev/quadsmith-3d/for-render.html">
 <meta property="og:image" content="https://xrtoolsmith.pages.dev/quadsmith-3d/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="../assets/app-fx.css?v=6">
+<style>section.alt{background:rgba(22,26,33,.55)}</style>
 </head>
 <body class="theme-render"><div style="background:#080b1d;border-bottom:1px solid #232a52;font:500 13px/1.3 Segoe UI,system-ui,sans-serif;padding:0 16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;position:relative;z-index:1000"><a href="../" style="color:#eef0ff;text-decoration:none;font-weight:650;padding:10px 0">&#9672; XR Toolsmith</a><span style="color:#868cb8">Quadsmith 3D is one of the XR Toolsmith apps.</span><a href="../#apps" style="color:#8fbcff;text-decoration:none;padding:10px 0">All apps &rarr;</a></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +32,7 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="nav">
-      <a href="index.html#features">Features</a>
+      <a href="index.html#videos">Features</a>
       <a href="showcase.html" aria-current="page">Showcase</a>
       <a href="guide.html">User guide</a>
       <a href="index.html#pricing">Pricing</a>
@@ -60,23 +62,16 @@
 
 <section id="models" style="padding-top:20px">
   <div class="wrap">
-    <div class="sc" data-showcase="city,house,sofa">
+    <div class="sc" data-showcase-img="sculpture">
       <div class="sc-tabs" role="group" aria-label="Models"></div>
       <div class="sc-main">
-        <div class="stage is-split">
-          <canvas aria-label="Interactive 3D comparison. Drag to rotate, drag the handle to compare."></canvas>
-          <div class="split-labels"><span>Original</span><span>Quadsmith 3D</span></div>
-          <div class="split-handle" tabindex="0" role="slider" aria-label="Compare original and result" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"></div>
-          <div class="loading" aria-hidden="true"><span></span></div>
-        </div>
-        <div class="sc-bar">
-          <div class="sc-modes" role="group" aria-label="View">
-            <button data-v="split" aria-pressed="true">Compare</button>
-            <button data-v="before" aria-pressed="false">Original</button>
-            <button data-v="final" aria-pressed="false">Result</button>
-            <button data-v="clay" aria-pressed="false">Topology</button>
-          </div>
-          <label class="sc-edges"><input type="checkbox" checked> Quad edges</label>
+        <div class="compare sc-compare" aria-label="Before and after comparison">
+          <img src="assets/img/show/sculpture-original.webp" alt="The original model" width="1400" height="1100">
+          <img class="after" src="assets/img/show/sculpture-result.webp" alt="The model rebuilt by Quadsmith 3D" width="1400" height="1100">
+          <div class="handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and the result">
+          <span class="tag l">Original</span>
+          <span class="tag r">Quadsmith 3D</span>
         </div>
         <dl class="sc-stats">
           <div><dt>Original</dt><dd class="st-src">-</dd></div>
@@ -85,7 +80,7 @@
           <div><dt>Avg. deviation</dt><dd class="st-dev">-</dd></div>
           <div><dt>Time</dt><dd class="st-time">-</dd></div>
         </dl>
-        <p class="sc-note">Real results, untouched: each model was optimized once with the face count shown, and its textures were reduced to 1024 pixels for this page. The original is shown reduced for the web, with its colours. Deviation is the average distance from the original surface as a percentage of the model's size.</p>
+        <p class="sc-note">Real results, untouched: each model was optimized once with the face count shown. Both pictures are rendered from the same camera: on the left the generator's own model and texture, on the right the result with its baked texture and quad edges. Deviation is the average distance from the original surface as a percentage of the model's size.</p>
       </div>
     </div>
   </div>
@@ -112,7 +107,7 @@
     <div class="btns"><a class="btn" href="index.html#pricing">See plans</a><a class="btn ghost" href="showcase.html">All industries</a></div>
   </div>
 </section>
-<script type="module" src="assets/showcase3d.js"></script>
+<script type="module" src="assets/showcase-img.js"></script>
 
 </main>
 <footer class="foot">
@@ -127,7 +122,7 @@
     <div class="foot-cols">
       <div>
         <h4>Product</h4>
-        <a href="index.html#features">Features</a>
+        <a href="index.html#videos">Features</a>
         <a href="index.html#pricing">Pricing</a>
         <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
         <a href="changelog.html">What's new</a>
@@ -157,6 +152,7 @@
     <span>Payments are processed by Dodo Payments, our merchant of record.</span>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
+<script src="../assets/home/stars.js?v=6" data-accent="255,122,26" data-solid=".card,.compare,.stats,.works,.feature,.trailer,.teaser,.code,pre,table,details,.plan,.price,.tabs,.chips,.steps,.prose,.shot,canvas:not(.starfield)"></script>
 </body>
 </html>

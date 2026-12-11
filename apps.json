@@ -45,7 +45,11 @@
           "assets"
         ],
         "old_url": "https://gowthamvrxr.github.io/Quadsmith-3D",
-        "studio_bar": true
+        "studio_bar": true,
+        "fx": {
+          "solid": ".card,.compare,.stats,.works,.feature,.trailer,.teaser,.code,pre,table,details,.plan,.price,.tabs,.chips,.steps,.prose,.shot,canvas:not(.starfield)",
+          "css": "section.alt{background:rgba(22,26,33,.55)}"
+        }
       },
       "video": "assets/media/quadsmith-3d-trailer.mp4",
       "video_poster": "assets/media/quadsmith-3d-trailer.jpg",
@@ -102,6 +106,9 @@
         "dirs": [],
         "old_url": "https://gowthamvrxr.github.io/Questviewer",
         "studio_bar": true,
+        "fx": {
+          "solid": ".plan,.panel,.bento>div,.demo,.term,.frame,.proof,.steps3,.aud,.seg,table,details,.stats,.badge"
+        },
         "skin": "skins/castxr-viewer.css"
       }
     }

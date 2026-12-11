@@ -2,7 +2,10 @@
    the page (so they scroll with it) with the odd glint. Move the pointer over empty space (not
    words, pictures, cards or buttons) and nearby stars lean towards it, link up into a
    constellation, and the pointer leaves a short trail of sparks. Being one layer, nothing is ever
-   cut off at the edge of a section. */
+   cut off at the edge of a section.
+   The app pages copied into the studio site load this file too (build.py, "fx" in apps.json), with
+   data-solid (more selectors that count as content) and data-accent ("r,g,b", the app's colour for
+   the pointer halo and some of the sparks) on the script tag. */
 (function () {
   "use strict";
   var R = 170;                                     // reach of the pointer, px
@@ -11,6 +14,11 @@
   var SPARK = [[103, 232, 249], [167, 139, 250], [232, 121, 249], [251, 191, 36]];
   var SOLID = "h1,h2,h3,h4,p,a,button,img,video,figure,article,li,dl,dt,dd,input,summary,kbd,header," +
               ".app,.acts,.act-row,.ab-card,.ab-skills,.ab-chips,.st-stats,.dl-card,.dl-panel,.dl-app,.btn,.cta,.ci,dialog";
+
+  var me = document.currentScript, opt = (me && me.dataset) || {};
+  if (opt.solid) SOLID += "," + opt.solid;
+  var HALO = "167,139,250";
+  if (opt.accent) { HALO = opt.accent; var ac = opt.accent.split(",").map(Number); SPARK = [ac, ac, SPARK[0], SPARK[3]]; }
 
   var cv = document.createElement("canvas");
   cv.className = "starfield"; cv.setAttribute("aria-hidden", "true");
@@ -63,8 +71,8 @@
     }
     if (mouse.k > 0.01) {                          // pointer halo
       var halo = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, R);
-      halo.addColorStop(0, "rgba(167,139,250," + (0.10 * mouse.k).toFixed(3) + ")");
-      halo.addColorStop(1, "rgba(167,139,250,0)");
+      halo.addColorStop(0, "rgba(" + HALO + "," + (0.10 * mouse.k).toFixed(3) + ")");
+      halo.addColorStop(1, "rgba(" + HALO + ",0)");
       ctx.fillStyle = halo; ctx.fillRect(mouse.x - R, mouse.y - R, R * 2, R * 2);
     }
 

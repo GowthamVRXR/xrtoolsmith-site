@@ -16,7 +16,9 @@
 <meta property="og:url" content="https://xrtoolsmith.pages.dev/quadsmith-3d/">
 <meta property="og:image" content="https://xrtoolsmith.pages.dev/quadsmith-3d/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="../assets/app-fx.css?v=6">
+<style>section.alt{background:rgba(22,26,33,.55)}</style>
 </head>
 <body class=""><div style="background:#080b1d;border-bottom:1px solid #232a52;font:500 13px/1.3 Segoe UI,system-ui,sans-serif;padding:0 16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;position:relative;z-index:1000"><a href="../" style="color:#eef0ff;text-decoration:none;font-weight:650;padding:10px 0">&#9672; XR Toolsmith</a><span style="color:#868cb8">Quadsmith 3D is one of the XR Toolsmith apps.</span><a href="../#apps" style="color:#8fbcff;text-decoration:none;padding:10px 0">All apps &rarr;</a></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +32,7 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="nav">
-      <a href="index.html#features" aria-current="page">Features</a>
+      <a href="index.html#videos" aria-current="page">Features</a>
       <a href="showcase.html">Showcase</a>
       <a href="guide.html">User guide</a>
       <a href="index.html#pricing">Pricing</a>
@@ -49,7 +51,7 @@
       <p class="lead">Generators and scanners give you millions of messy triangles. Quadsmith 3D rebuilds them as clean quad meshes with every texture baked on, plus LODs, collision and the right files for your engine. One click, on your own PC.</p>
       <div class="btns">
         <a class="btn" href="#pricing">Start 7-day free trial</a>
-        <a class="btn ghost" href="#showcase">See what it does</a>
+        <a class="btn ghost" href="#videos">Watch the trailer</a>
         
       </div>
       <p class="note">Unlimited optimizations on every plan, from USD 11.62/month. Cancel any time.</p>
@@ -94,64 +96,97 @@
   </div>
 </section>
 
-<section id="showcase">
+<section id="videos">
   <div class="wrap">
-    <div class="feature">
-      <div><img class="shot" src="assets/img/chair-topology.webp" alt="Even quad layout following the seat, armrests and legs" width="1400" height="1100" loading="lazy"></div>
-      <div>
-        <span class="kicker">Retopology</span>
-        <h2>Clean quads, the way an expert would lay them out</h2>
-        <p class="lead">Even quads with edge loops that run around the seat, along the armrests and down the legs, ready to UV, edit, sculpt or subdivide.</p>
-        <ul class="ticks">
-          <li><b>Picks the right method for each model</b>, from clean scans to messy AI output with hidden inner layers.</li>
-          <li><b>Checks the shape from 24 directions</b> and tries again if thin parts would break or holes would close up.</li>
-          <li><b>Mirrored topology</b> for symmetric models, a <b>hard-surface mode</b> for crisp edges, and <b>paint density</b> to put faces where they matter.</li>
-        </ul>
-      </div>
+    <div class="head center">
+      <h2>See Quadsmith 3D at work</h2>
+      <p>The trailer in 43 seconds, then a short teaser for each feature, all recorded in the app.</p>
     </div>
-
-    <div class="feature flip">
-      <div><img class="shot" src="assets/img/chair-textured.webp" alt="The optimized chair with its texture baked back on" width="1400" height="1100" loading="lazy"></div>
-      <div>
-        <span class="kicker">Textures</span>
-        <h2>Every detail baked back on, lighting taken out</h2>
-        <p class="lead">The original's detail moves into a full PBR texture set, so 15,000 faces look like 500,000.</p>
-        <ul class="ticks">
-          <li><b>Base colour, normal, roughness, metallic, AO, emissive and height</b>, with supersampling for crisp edges.</li>
-          <li><b>De-lighting</b> removes shadows and highlights painted into AI textures and scans.</li>
-          <li><b>ORM and Unity mask maps</b>, quad-aware UVs and non-overlapping <b>lightmap UVs</b>.</li>
-        </ul>
-      </div>
+    <div class="trailer">
+      <video controls playsinline preload="none" poster="assets/video/trailer.webp" width="1280" height="720" aria-label="Quadsmith 3D trailer">
+        <source src="assets/video/trailer.mp4" type="video/mp4">
+      </video>
     </div>
-
-    <div class="feature">
-      <div>
-        <div class="code">
-          <div class="code-bar"><i></i><i></i><i></i><span>my_asset / export</span></div>
-<pre>unity_hdrp/
-  chair.fbx
-  chair_basecolor.png
-  chair_normal.png
-  chair_mask.png      <em># R metal, G AO, B detail, A smooth</em>
-  chair_collision.fbx <em># UCX_ colliders</em>
-  IMPORT.txt
-unreal/
-  chair.fbx           <em># DirectX normals, LOD group</em>
-  ...</pre>
-        </div>
-      </div>
-      <div>
-        <span class="kicker">Export</span>
-        <h2>Drops straight into your engine</h2>
-        <p class="lead">Pick your tools once. Quadsmith 3D writes each one a folder with the formats, texture packing and naming it expects.</p>
-        <ul class="ticks">
-          <li><b>GLB, glTF, FBX, OBJ, STL, 3MF and COLLADA</b>, with textures separate or embedded.</li>
-          <li><b>LODs</b> in one file and <b>convex collision</b> that Unity and Unreal import as colliders.</li>
-          <li>Packs for <b>Unity, Unreal, Godot, Roblox, Blender, Maya, 3ds Max, Substance 3D Painter, RizomUV</b> and more.</li>
-        </ul>
-      </div>
+    <h3 class="teasers-head">Feature teasers</h3>
+    <div class="teasers">
+      <button class="teaser" type="button" data-video="assets/video/01-retopology.mp4" data-title="Retopology">
+        <span class="thumb"><img src="assets/video/01-retopology.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:20</em></span>
+        <b>Retopology</b><span class="sub">Messy triangles rebuilt as clean quads</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/16-hard-surface.mp4" data-title="Hard surface and symmetry">
+        <span class="thumb"><img src="assets/video/16-hard-surface.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:14</em></span>
+        <b>Hard surface and symmetry</b><span class="sub">Crisp edges, mirrored topology</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/08-density-painting.mp4" data-title="Density painting">
+        <span class="thumb"><img src="assets/video/08-density-painting.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:15</em></span>
+        <b>Density painting</b><span class="sub">More faces where you paint</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/02-texture-baking.mp4" data-title="Texture baking">
+        <span class="thumb"><img src="assets/video/02-texture-baking.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:15</em></span>
+        <b>Texture baking</b><span class="sub">Full PBR sets baked back on</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/14-de-lighting.mp4" data-title="De-lighting">
+        <span class="thumb"><img src="assets/video/14-de-lighting.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:14</em></span>
+        <b>De-lighting</b><span class="sub">Painted shadows and highlights removed</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/03-uv-unwrapping.mp4" data-title="UV unwrapping">
+        <span class="thumb"><img src="assets/video/03-uv-unwrapping.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:14</em></span>
+        <b>UV unwrapping</b><span class="sub">Quad-aware UVs, even texel density</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/07-uv2-lightmap.mp4" data-title="Lightmap UVs">
+        <span class="thumb"><img src="assets/video/07-uv2-lightmap.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:11</em></span>
+        <b>Lightmap UVs</b><span class="sub">UV 2 for Unity and Unreal</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/04-lods-collision.mp4" data-title="LODs and collision">
+        <span class="thumb"><img src="assets/video/04-lods-collision.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:17</em></span>
+        <b>LODs and collision</b><span class="sub">Made in the same run</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/05-quality-check.mp4" data-title="Quality check">
+        <span class="thumb"><img src="assets/video/05-quality-check.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:12</em></span>
+        <b>Quality check</b><span class="sub">A heat map against the original</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/12-break-point.mp4" data-title="Break point">
+        <span class="thumb"><img src="assets/video/12-break-point.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:24</em></span>
+        <b>Break point</b><span class="sub">How far a model can be reduced</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/09-rebake.mp4" data-title="Rebake">
+        <span class="thumb"><img src="assets/video/09-rebake.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:12</em></span>
+        <b>Rebake</b><span class="sub">New texture settings, same mesh</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/10-version-compare.mp4" data-title="Version compare">
+        <span class="thumb"><img src="assets/video/10-version-compare.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:15</em></span>
+        <b>Version compare</b><span class="sub">Every run is kept</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/06-engine-export.mp4" data-title="Engine export">
+        <span class="thumb"><img src="assets/video/06-engine-export.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:18</em></span>
+        <b>Engine export</b><span class="sub">Packs for every engine</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/15-batch-processing.mp4" data-title="Batch processing">
+        <span class="thumb"><img src="assets/video/15-batch-processing.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:16</em></span>
+        <b>Batch processing</b><span class="sub">Whole folders at once</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/18-blender-plugin.mp4" data-title="Blender add-on">
+        <span class="thumb"><img src="assets/video/18-blender-plugin.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:22</em></span>
+        <b>Blender add-on</b><span class="sub">Send a model, get the result back</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/17-ai-assistant.mp4" data-title="AI assistant (MCP)">
+        <span class="thumb"><img src="assets/video/17-ai-assistant.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:20</em></span>
+        <b>AI assistant (MCP)</b><span class="sub">Claude, Cursor or VS Code run it for you</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/11-3d-print.mp4" data-title="3D print tools">
+        <span class="thumb"><img src="assets/video/11-3d-print.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:14</em></span>
+        <b>3D print tools</b><span class="sub">Printable parts with pin joints</span>
+      </button>
+      <button class="teaser" type="button" data-video="assets/video/13-3d-print-environment.mp4" data-title="3D print scenes">
+        <span class="thumb"><img src="assets/video/13-3d-print-environment.webp" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i><em>0:15</em></span>
+        <b>3D print scenes</b><span class="sub">Whole environments, ready to print</span>
+      </button>
     </div>
   </div>
+  <dialog class="player" aria-label="Feature teaser">
+    <div class="player-bar"><b></b><button type="button" class="player-close" aria-label="Close">&times;</button></div>
+    <video controls playsinline></video>
+  </dialog>
 </section>
 
 <section class="alt">
@@ -338,7 +373,7 @@ unreal/
     <div class="foot-cols">
       <div>
         <h4>Product</h4>
-        <a href="index.html#features">Features</a>
+        <a href="index.html#videos">Features</a>
         <a href="index.html#pricing">Pricing</a>
         <a href="https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest">Download</a>
         <a href="changelog.html">What's new</a>
@@ -368,6 +403,7 @@ unreal/
     <span>Payments are processed by Dodo Payments, our merchant of record.</span>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
+<script src="../assets/home/stars.js?v=6" data-accent="255,122,26" data-solid=".card,.compare,.stats,.works,.feature,.trailer,.teaser,.code,pre,table,details,.plan,.price,.tabs,.chips,.steps,.prose,.shot,canvas:not(.starfield)"></script>
 </body>
 </html>
